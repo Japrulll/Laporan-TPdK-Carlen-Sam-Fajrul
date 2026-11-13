@@ -1,0 +1,161 @@
+% Hasil eksperimen Kaggle; data sumber di experiments/whisper/artifacts/.
+\subsection{Eksperimen Pembanding Berbasis Whisper}
+\label{subsec:eksperimen-whisper}
+
+Selain evaluasi CNN pada Subsubbab~\ref{subsec:implementasi-evaluasi},
+eksperimen pembanding dilakukan menggunakan Whisper \texttt{tiny.en}.
+Whisper merupakan model pengenalan ucapan yang menyediakan keluaran transkripsi,
+bukan pengklasifikasi keaslian audio secara langsung
+\autocite{openaiWhisperCode}. Oleh karena itu, pendekatan pembanding pada
+penelitian ini adalah \textbf{Whisper beku dengan diagnostik transkripsi dan
+Logistic Regression}, bukan Whisper murni untuk klasifikasi \textit{real}/\textit{fake}.
+Eksperimen ini mengevaluasi satu konfigurasi sederhana tanpa melakukan
+\textit{fine-tuning} Whisper atau melatih ulang CNN.
+
+\subsubsection{Kesetaraan Data dan Cakupan}
+Kedua pendekatan menggunakan dataset dan keanggotaan berkas yang sama dengan
+Tabel~\ref{tab:komposisi-split}. Indeks berkas dipulihkan dari
+\texttt{file\_id} pada \texttt{train.npz}, \texttt{val.npz}, dan
+\texttt{test.npz} hasil eksperimen CNN, bukan dibentuk melalui pembagian acak
+baru. Identitas ketiga berkas diperiksa menggunakan SHA-256; label, urutan
+berkas, nomor potongan, dan jumlah contoh juga diperiksa kembali.
+Tidak ditemukan irisan identitas berkas antarsubset.
+
+Revisi dataset pada eksperimen pembanding dikunci pada:
+\begin{quote}\small
+\texttt{fcf5344bb7f82b54b6b932291326d29750ef1e82}
+\end{quote}
+Audio FLAC didekode dengan SoundFile, dirata-ratakan antarkanal, dan
+\textit{di-resample} dengan TorchAudio menjadi 16.000 Hz. Pemotongan tetap
+menggunakan 40.000 sampel atau 2,5 detik dengan langkah 20.000 sampel atau
+1,25 detik, maksimum empat potongan pertama, dan ekor tidak lengkap dibuang.
+Dengan demikian, cakupan maksimum eksperimen adalah 6,25 detik pertama,
+bukan seluruh bagian rekaman yang lebih panjang. Mel-spectrogram dari audio
+mentah diperiksa terhadap fitur CNN lama sebelum diagnostik Whisper digunakan,
+sehingga penggantian dekoder tidak diasumsikan otomatis setara.
+
+\subsubsection{Ekstraksi Diagnostik dan Pelatihan Classifier}
+Setiap potongan waveform diberikan ke frontend log-mel bawaan Whisper dengan
+penyesuaian panjang masukan internal. Padding internal tidak menambah cakupan
+audio asli. Mel-spectrogram CNN berukuran $128\times157$ maupun statistik
+normalisasi CNN tidak dimasukkan langsung ke Whisper.
+
+Bobot Whisper dibekukan dan inferensi dijalankan tanpa gradien. Pengaturan
+transkripsi menggunakan bahasa Inggris, tugas \texttt{transcribe},
+\texttt{temperature=0}, tanpa \textit{beam search}, tanpa prompt, dan tanpa
+\textit{timestamp}. FP16 digunakan pada GPU. Tiga keluaran numerik untuk
+setiap potongan adalah \texttt{avg\_logprob}, \texttt{no\_speech\_prob}, dan
+\texttt{compression\_ratio}. Teks transkripsi disimpan untuk pemeriksaan,
+tetapi tidak digunakan sebagai fitur leksikal. Secara khusus,
+\texttt{no\_speech\_prob} tidak diperlakukan sebagai probabilitas deepfake.
+
+\texttt{StandardScaler} dan Logistic Regression hanya dipelajari dari
+2.415 potongan data latih. Classifier menggunakan regularisasi L2,
+$C=1$, \texttt{class\_weight=}\allowbreak\texttt{balanced}, solver \texttt{lbfgs}, maksimum
+1.000 iterasi, dan seed 42. Yang dilatih pada tahap ini hanyalah classifier
+tambahan; parameter Whisper tidak diperbarui.
+
+\subsubsection{Protokol Evaluasi}
+Ambang dipilih melalui F1 makro pada 512 potongan validasi menggunakan grid
+91 nilai dari 0,05 hingga 0,95, dengan aturan pemilihan nilai pertama jika
+terdapat hasil maksimum yang sama. Ambang pembanding yang tersimpan adalah
+\texttt{0.5599999999999999}, ditampilkan sebagai sekitar $0{,}56$.
+Keputusan menggunakan operator $p>\tau$, sesuai notebook CNN. Skor per berkas
+adalah rata-rata probabilitas \textit{fake} dari potongan yang dianalisis.
+Ambang yang dipilih pada tingkat potongan validasi tetap digunakan untuk
+keputusan per berkas; data uji tidak dipakai untuk memilih konfigurasi atau
+mengubah ambang. CNN mempertahankan ambang hasil validasinya sendiri,
+sekitar $0{,}51$.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Perbandingan CNN dan Whisper dengan Diagnostik Transkripsi serta Logistic Regression}
+  \label{tab:perbandingan-cnn-whisper}
+  \begin{tabularx}{\linewidth}{@{}Xlrrrr@{}}
+    \toprule
+    \textbf{Pendekatan} & \textbf{Tingkat} & $n$ & \textbf{Akurasi} & \textbf{F1 fake} & \textbf{ROC-AUC} \\
+    \midrule
+    CNN & Potongan & 507 & $98{,}82\%$ & $98{,}54\%$ & $0{,}9987$ \\
+    Whisper + LR & Potongan & 507 & $67{,}85\%$ & $62{,}18\%$ & $0{,}7399$ \\
+    CNN & Berkas & 280 & $98{,}57\%$ & $98{,}59\%$ & $0{,}9971$ \\
+    Whisper + LR & Berkas & 280 & $69{,}64\%$ & $69{,}53\%$ & $0{,}7445$ \\
+    \bottomrule
+  \end{tabularx}
+
+  \vspace{2mm}
+  \parbox{\linewidth}{\small LR adalah Logistic Regression pada tiga diagnostik
+  transkripsi Whisper beku. F1 pada tabel khusus kelas positif \textit{fake},
+  bukan F1 makro yang dipakai untuk memilih ambang validasi. Nilai persentase
+  dibulatkan menjadi dua desimal dan ROC-AUC menjadi empat desimal.}
+\end{table}
+
+Hasil CNN pada Tabel~\ref{tab:perbandingan-cnn-whisper} berasal dari notebook
+CNN sebelumnya dan telah direproduksi dari model beku pada evaluasi aplikasi;
+CNN tidak dijalankan ulang dalam sesi GPU pembanding ini. Hasil Whisper berasal
+dari eksekusi notebook pembanding pada Kaggle. Pada tingkat berkas, selisih
+akurasi kedua pendekatan adalah $28{,}93$ poin persentase, dengan CNN memberikan
+hasil lebih baik pada split dan konfigurasi yang diuji.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{images/confusion-matrix-whisper-chunk.png}
+  \caption{Matriks konfusi CNN dan pipeline Whisper pada 507 potongan uji}
+  \label{fig:cm-whisper-chunk}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{images/confusion-matrix-whisper-file.png}
+  \caption{Matriks konfusi CNN dan pipeline Whisper pada 280 berkas uji}
+  \label{fig:cm-whisper-file}
+\end{figure}
+
+Gambar~\ref{fig:cm-whisper-chunk} dan~\ref{fig:cm-whisper-file} menggunakan
+baris untuk kelas aktual dan kolom untuk kelas prediksi, masing-masing dengan
+urutan \textit{real}, \textit{fake}. Pada tingkat potongan, matriks CNN adalah
+$\left(\begin{smallmatrix}299&6\\0&202\end{smallmatrix}\right)$,
+sedangkan matriks Whisper adalah
+$\left(\begin{smallmatrix}210&95\\68&134\end{smallmatrix}\right)$.
+Pada tingkat berkas, matriks CNN adalah
+$\left(\begin{smallmatrix}136&4\\0&140\end{smallmatrix}\right)$,
+sedangkan matriks Whisper adalah
+$\left(\begin{smallmatrix}98&42\\43&97\end{smallmatrix}\right)$.
+
+Dari 140 rekaman asli, CNN mengenali 136 dengan benar dan salah menandai empat
+sebagai deepfake; seluruh 140 rekaman deepfake terdeteksi pada data uji ini.
+Pipeline Whisper mengenali 98 rekaman asli dengan benar, tetapi salah menandai
+42 sebagai deepfake. Sebanyak 97 rekaman deepfake terdeteksi, sedangkan 43
+salah dianggap asli. Dengan demikian, kesalahan per berkas berjumlah empat
+untuk CNN dan 85 untuk pembanding Whisper. Presisi dan \textit{recall} kelas
+\textit{fake} pada pembanding masing-masing $69{,}78\%$ dan $69{,}29\%$.
+
+\subsubsection{Pemeriksaan Hasil dan Batas Interpretasi}
+Hasil ekspor diperiksa ulang tanpa memuat berkas \texttt{joblib}.
+Mean dan simpangan baku scaler cocok dengan fitur training; probabilitas
+classifier direkonstruksi dari koefisien, intersep, dan scaler JSON.
+Skor, agregasi per berkas, label prediksi, confusion matrix, F1, dan ROC-AUC
+cocok dengan CSV/JSON ekspor pada toleransi numerik $10^{-12}$.
+Sebanyak 3.434 baris diagnostik/transkripsi juga cocok dengan fitur tiga subset.
+Source notebook eksekusi sama dengan notebook pembanding yang disiapkan dan
+tidak ditemukan keluaran error pada sel kode. Metadata menyatakan bobot Whisper
+tidak berubah. Pemeriksaan ini merupakan verifikasi artefak run Kaggle,
+bukan pelatihan ulang atau eksekusi ulang seluruh dataset secara lokal.
+
+Ekstraksi dan pelatihan classifier memerlukan $367{,}55$ detik atau sekitar
+$6{,}13$ menit pada run tersebut, tidak termasuk keseluruhan penyiapan lingkungan,
+EDA, pemuatan model, dan ekspor. Versi lingkungan run pembanding dirangkum pada
+Lampiran~\ref{app:eksperimen-whisper}; versi tersebut tidak diklaim sebagai
+rekonstruksi lingkungan pelatihan CNN lama. Waktu ini juga bukan pengukuran
+latensi satu unggahan pengguna atau perbandingan kecepatan yang setara dengan CNN.
+
+Pipeline Whisper pada konfigurasi ini belum mencapai target akurasi dan F1
+$90\%$ pada Bab I. EER pembanding tidak dihitung dalam eksperimen ini sehingga
+tidak disimpulkan dari ROC-AUC. Temuan tersebut mendukung penggunaan CNN sebagai
+model utama purwarupa pada split yang diuji, tetapi bukan kesimpulan bahwa
+seluruh metode berbasis Whisper tidak sesuai untuk deteksi deepfake.
+Pembanding hanya menggunakan tiga diagnostik transkripsi, bukan representasi
+encoder sebagai fitur classifier. Selain itu, pemisahan berkas tidak membuktikan
+pemisahan pembicara atau sumber; generalisasi pada sumber baru dan bahasa
+Indonesia belum diuji. Seluruh hasil tetap berlaku pada cakupan maksimum empat
+potongan awal, bukan seluruh rekaman panjang.
+\clearpage

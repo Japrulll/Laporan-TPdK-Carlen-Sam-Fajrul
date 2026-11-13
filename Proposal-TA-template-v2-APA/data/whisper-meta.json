@@ -1,0 +1,104 @@
+{
+  "seed": 42,
+  "model_name": "tiny.en",
+  "checkpoint_sha256": "d3dd57d32accea0b295c96e26691aa14d8822fac7d9d27d5dc00b4ca2826dd03",
+  "weights_sha256": "5c52f62e73d812b4cb34369cf869c73eced9464cc5f56db0fe4f27ff47eda8df",
+  "dataset_id": "garystafford/deepfake-audio-detection",
+  "dataset_revision": "fcf5344bb7f82b54b6b932291326d29750ef1e82",
+  "feature_names": [
+    "avg_logprob",
+    "no_speech_prob",
+    "compression_ratio"
+  ],
+  "versions": {
+    "openai-whisper": "20250625",
+    "torch": "2.11.0+cu130",
+    "torchaudio": "2.11.0+cu130",
+    "librosa": "0.11.0",
+    "numpy": "2.1.3",
+    "scikit-learn": "1.6.1",
+    "datasets": "4.8.5",
+    "soundfile": "0.14.0"
+  },
+  "preprocessing": {
+    "sample_rate": 16000,
+    "chunk_samples": 40000,
+    "step_samples": 20000,
+    "max_chunks": 4,
+    "tail": "discard",
+    "mono": "mean_channels",
+    "decoder": "SoundFile FLAC; parity mel diperiksa"
+  },
+  "device": "cuda",
+  "decoding": {
+    "task": "transcribe",
+    "language": "en",
+    "temperature": 0.0,
+    "beam_size": null,
+    "best_of": null,
+    "without_timestamps": true,
+    "prompt": null,
+    "prefix": null,
+    "fp16": true
+  },
+  "classes": [
+    "real",
+    "fake"
+  ],
+  "threshold": 0.5599999999999999,
+  "threshold_operator": ">",
+  "source_notebook_sha256": "6cd94c9c6a5d8e96be1c53428ff6ce07326664d57e29a73c256236a4b9b3f62e",
+  "created_at": "2026-11-13T13:55:52.298515+00:00",
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "classifier": {
+    "C": 1.0,
+    "class_weight": "balanced",
+    "dual": false,
+    "fit_intercept": true,
+    "intercept_scaling": 1,
+    "l1_ratio": null,
+    "max_iter": 1000,
+    "multi_class": "deprecated",
+    "n_jobs": null,
+    "penalty": "l2",
+    "random_state": 42,
+    "solver": "lbfgs",
+    "tol": 0.0001,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "scaler_mean": [
+    -0.3583704583851694,
+    0.11711416702035922,
+    0.8849006934086924
+  ],
+  "scaler_scale": [
+    0.34834043888103344,
+    0.14181966094650175,
+    0.8318473931136706
+  ],
+  "classifier_coef": [
+    [
+      1.303156982424028,
+      -0.48214647749966055,
+      -0.12582642270431812
+    ]
+  ],
+  "classifier_intercept": [
+    -0.29023923407287855
+  ],
+  "weights_unchanged": true,
+  "training_performed": {
+    "whisper": false,
+    "cnn": false,
+    "logistic_regression": true
+  },
+  "extraction_and_classifier_seconds": 367.55368133800005,
+  "limitations": [
+    "Hanya maksimal 4 chunk awal, cakupan hingga 6,25 detik.",
+    "Diagnostik ASR bukan probabilitas deepfake; classifier tambahan digunakan.",
+    "Tidak menguji speaker/sumber independen atau generalisasi bahasa Indonesia.",
+    "Hasil CNN bersumber dari notebook lama, bukan training ulang dalam run ini."
+  ]
+}

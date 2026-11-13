@@ -43,7 +43,7 @@ Tugas proyek ini dinyatakan berhasil apabila ketiga tujuan tersebut tercapai. Kr
 Lingkup dan batasan pengembangan ADADeH adalah sebagai berikut.
 \begin{enumerate}
 \item ADADeH membantu korban kejahatan berbasis \textit{deepfake audio} memperoleh indikasi awal atas keaslian suatu rekaman. Sistem mencakup pemrosesan rekaman audio, ekstraksi fitur, klasifikasi suara asli dan suara hasil AI generatif, serta penyajian hasil deteksi kepada pengguna.
-\item Pelatihan dan pengujian model menggunakan satu \textit{dataset} publik Kaggle berisi rekaman berbahasa Inggris. Kinerja sistem pada teknik \textit{deepfake} lain di luar \textit{dataset} dan pada rekaman berbahasa Indonesia belum dapat dipastikan.
+\item Pelatihan dan pengujian menggunakan dataset publik \path{garystafford/deepfake-audio-detection} dari Hugging Face Hub, sedangkan notebook dijalankan di Kaggle. Eksperimen CNN dan pembanding Whisper menggunakan berkas latih, validasi, dan uji yang sama. Kinerja pada teknik deepfake di luar dataset, sumber atau pembicara baru, serta rekaman berbahasa Indonesia belum dapat dipastikan.
 \item Sistem hanya melakukan klasifikasi biner untuk membedakan suara asli dan \textit{deepfake audio}, tanpa mengidentifikasi pelaku maupun teknik pembuatan \textit{deepfake} yang digunakan.
 \item Masukan sistem berupa rekaman audio dalam format digital dengan kualitas rekaman yang memadai. Rekaman dengan \textit{noise} yang sangat tinggi atau durasi yang terlalu singkat dapat menurunkan akurasi deteksi.
 \item Hasil deteksi tidak menggantikan pemeriksaan forensik digital oleh ahli di laboratorium forensik digital.
@@ -57,18 +57,16 @@ Pengembangan ADADeH menggunakan model \textit{waterfall} dari analisis kebutuhan
 \begin{enumerate}
 \item \textbf{Analisis kebutuhan.} Masalah \textit{deepfake audio} dan kebutuhan pengguna ditelaah melalui latar belakang serta literatur. Kebutuhan fungsional dan nonfungsional dirumuskan, lalu sedikitnya tiga alternatif solusi dibandingkan dengan matriks keputusan.
 \item \textbf{Perancangan.} Arsitektur purwarupa dan aliran data dirancang dari masukan audio, prapemrosesan, ekstraksi fitur, dan klasifikasi hingga keluaran label serta tingkat keyakinan dalam teks. Perancangan juga mencakup pemisahan data latih dan uji serta antarmuka bagi pengguna awam.
-\item \textbf{Implementasi.} Rekaman berbahasa Inggris dari \href{https://www.kaggle.com/datasets/adarshsingh0903/audio-deepfake-detection-dataset}{\textit{Audio Deepfake Detection Dataset}} di Kaggle disiapkan. Komponen pemrosesan audio, model klasifikasi suara asli dan \textit{deepfake audio}, serta antarmuka purwarupa dibangun sesuai rancangan.
-\item \textbf{Integrasi dan pengujian.} Komponen digabungkan menjadi alur otomatis dari rekaman hingga hasil klasifikasi. Pada data uji yang tidak digunakan untuk pelatihan, matriks konfusi digunakan untuk menghitung akurasi dan \textit{F1-score}. Model ditargetkan mencapai kedua metrik tersebut minimal 90\% serta \textit{Equal Error Rate} (EER) maksimal 10\%. Evaluasi pengguna menilai keterpahaman label dan tingkat keyakinan.
+\item \textbf{Implementasi.} Rekaman berbahasa Inggris dari Hugging Face Hub disiapkan dan diproses di Kaggle Notebook. Model CNN dikembangkan menggunakan mel-spectrogram. Sebagai pembanding, Whisper tiny.en dibekukan dan tiga diagnostik transkripsinya digunakan oleh Logistic Regression; yang dilatih pada eksperimen pembanding hanya classifier tambahan, bukan Whisper atau CNN lama.
+\item \textbf{Integrasi dan pengujian.} Komponen digabungkan menjadi alur dari rekaman hingga hasil klasifikasi. Matriks konfusi, akurasi, F1 kelas fake, dan ROC-AUC CNN serta pembanding diukur pada potongan dan berkas uji yang sama. Ambang dipilih dari validasi sebelum evaluasi data uji. Akurasi dan F1 minimal 90\% serta EER maksimal 10\% tetap merupakan target model utama; EER Whisper tidak dihitung pada eksperimen pembanding. Evaluasi keterpahaman pengguna merupakan lingkup pengujian tersendiri dan tidak dibuktikan hanya oleh metrik model.
 \end{enumerate}
 
 % --- Sistematika Penulisan ---
 \section{Sistematika Penulisan}
-Laporan tugas proyek ADADeH disusun dalam enam bab sebagai berikut.
+Laporan tugas proyek ADADeH pada versi ini disusun dalam empat bab sebagai berikut.
 \begin{enumerate}
 \item \textbf{Bab I Pendahuluan.} Bab ini memuat latar belakang, rumusan masalah, tujuan, lingkup dan batasan, metodologi pengembangan, serta sistematika penulisan.
 \item \textbf{Bab II Dasar Teori.} Bab ini membahas konsep sistem multimedia, karakteristik audio dan \textit{deepfake audio}, dasar pemrosesan dan deteksi audio, serta kajian solusi atau penelitian terkait.
 \item \textbf{Bab III Analisis Kebutuhan.} Bab ini menjelaskan kebutuhan pengguna dan sistem, sedikitnya tiga alternatif solusi, serta dasar pemilihan solusi yang dikembangkan.
-\item \textbf{Bab IV Desain dan Implementasi.} Bab ini menguraikan arsitektur ADADeH, aliran pengolahan audio, rancangan antarmuka, dan implementasi purwarupa.
-\item \textbf{Bab V Pengujian dan Diskusi.} Bab ini menyajikan pengujian sistem dan model, evaluasi pengguna, serta pembahasan hasil dan keterbatasannya.
-\item \textbf{Bab VI Kesimpulan dan Saran.} Bab ini menyimpulkan pencapaian tujuan ADADeH dan menyampaikan saran pengembangan.
+\item \textbf{Bab IV Desain dan Implementasi.} Bab ini menguraikan arsitektur, aliran pengolahan audio, implementasi purwarupa, evaluasi CNN, eksperimen pembanding Whisper, serta pembahasan hasil dan keterbatasannya. Lampiran melengkapi uraian dengan lingkungan dan cuplikan kode eksperimen pembanding.
 \end{enumerate}

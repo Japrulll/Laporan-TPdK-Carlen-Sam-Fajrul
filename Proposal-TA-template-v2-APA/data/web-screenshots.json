@@ -1,0 +1,146 @@
+{
+  "captured_at_utc": "2026-11-13T16:29:52.586456+00:00",
+  "url": "http://127.0.0.1:8501",
+  "real_browser": true,
+  "headless": true,
+  "model_retrained": false,
+  "page_errors": [],
+  "console_errors": [],
+  "screenshots": [
+    {
+      "file": "web-halaman-unggah.png",
+      "sha256": "fd4c427ed967f61f9d42ea513cd6634fdb7b06b1e7181d12da6d2f1c34a59cd4",
+      "clip": {
+        "x": 276,
+        "y": 84,
+        "width": 728,
+        "height": 599.171875
+      }
+    },
+    {
+      "file": "web-hasil-asli.png",
+      "sha256": "f9f04bc3bb99277060e1c41c180e2acde9947f5284f09f1aa01cb68610333df1",
+      "clip": {
+        "x": 276,
+        "y": 848.171875,
+        "width": 728,
+        "height": 815.125
+      }
+    },
+    {
+      "file": "web-hasil-deepfake.png",
+      "sha256": "58db755a7e01cb742fe4c8be041821ae6b39564e6f1b0fb4c284bb3f19bbcedc",
+      "clip": {
+        "x": 276,
+        "y": 848.171875,
+        "width": 728,
+        "height": 911.125
+      }
+    }
+  ],
+  "results": [
+    {
+      "file_id": 1,
+      "dataset_label": 0,
+      "result": {
+        "file_name": "file-1.flac",
+        "duration_seconds": 4.641995464852608,
+        "checked_at": "2026-11-13T16:30:10.101736+00:00",
+        "sha256": "a986e4cc4a3689533608307f477cdb43979784c58e1711b3db6620b96aa115e5",
+        "score_fake": 0.018092641606926918,
+        "confidence": 0.9819073583930731,
+        "predicted_class": "real",
+        "label": "Terindikasi asli",
+        "threshold": 0.5099999999999999,
+        "model_version": "adadeh_cnn-adffd47c27d7-meta-43ee9cb4331e",
+        "model_sha256": "adffd47c27d7dd14eca8d91e4de22dc366ab5d92d4e51c02138ab04e0863eb30",
+        "meta_sha256": "43ee9cb4331edc86b73f2a9b22c11461b949d61a7aedf9aa0d164f6cc8fcd793",
+        "analysis": {
+          "chunk_count": 2,
+          "coverage_seconds": 3.75,
+          "start_seconds": 0.0,
+          "end_seconds": 3.75,
+          "policy": "notebook_max4",
+          "complete": false
+        },
+        "warnings": [
+          "Hanya potongan awal yang dianalisis; bagian rekaman setelah rentang yang ditampilkan tidak dianalisis."
+        ],
+        "limitations": [
+          "Hasil merupakan indikasi awal, bukan pengganti pemeriksaan forensik digital oleh ahli.",
+          "Model dilatih pada satu dataset berbahasa Inggris; generalisasi bahasa Indonesia dan audio dunia nyata belum terbukti.",
+          "Skor model belum terkalibrasi dan bukan probabilitas bahwa kesimpulan pasti benar.",
+          "Kompatibilitas notebook membatasi analisis pada maksimum empat potongan awal, bukan otomatis seluruh rekaman.",
+          "Freeze training dan golden audio mentah belum tersedia; kesetaraan dengan Kaggle baru diuji pada fitur NPZ.",
+          "Ambang peringatan mutu adalah usulan engineering terpisah, bukan parameter atau hasil validasi model."
+        ],
+        "quality_policy": {
+          "silence_dbfs": -50.0,
+          "silence_fraction": 0.9,
+          "low_level_dbfs": -35.0,
+          "clipping_amplitude": 0.999,
+          "clipping_fraction": 0.01,
+          "frame_ms": 20,
+          "short_duration_seconds": 3.75
+        },
+        "quality_policy_status": "proposed_engineering_defaults",
+        "raw_audio_parity": "unverified",
+        "processing_seconds": 4.303285899804905
+      },
+      "matched_npz_reference": true
+    },
+    {
+      "file_id": 933,
+      "dataset_label": 1,
+      "result": {
+        "file_name": "file-933.flac",
+        "duration_seconds": 3.612,
+        "checked_at": "2026-11-13T16:30:18.798676+00:00",
+        "sha256": "fc03bde119dcf49942ca94c96f3528d544af2f7141fcd0463caf56dcf912b920",
+        "score_fake": 0.9996336698532104,
+        "confidence": 0.9996336698532104,
+        "predicted_class": "fake",
+        "label": "Terindikasi deepfake",
+        "threshold": 0.5099999999999999,
+        "model_version": "adadeh_cnn-adffd47c27d7-meta-43ee9cb4331e",
+        "model_sha256": "adffd47c27d7dd14eca8d91e4de22dc366ab5d92d4e51c02138ab04e0863eb30",
+        "meta_sha256": "43ee9cb4331edc86b73f2a9b22c11461b949d61a7aedf9aa0d164f6cc8fcd793",
+        "analysis": {
+          "chunk_count": 1,
+          "coverage_seconds": 2.5,
+          "start_seconds": 0.0,
+          "end_seconds": 2.5,
+          "policy": "notebook_max4",
+          "complete": false
+        },
+        "warnings": [
+          "Rekaman relatif singkat dan hanya menyediakan satu potongan model; kesimpulan dapat kurang stabil.",
+          "Hanya potongan awal yang dianalisis; bagian rekaman setelah rentang yang ditampilkan tidak dianalisis."
+        ],
+        "limitations": [
+          "Hasil merupakan indikasi awal, bukan pengganti pemeriksaan forensik digital oleh ahli.",
+          "Model dilatih pada satu dataset berbahasa Inggris; generalisasi bahasa Indonesia dan audio dunia nyata belum terbukti.",
+          "Skor model belum terkalibrasi dan bukan probabilitas bahwa kesimpulan pasti benar.",
+          "Kompatibilitas notebook membatasi analisis pada maksimum empat potongan awal, bukan otomatis seluruh rekaman.",
+          "Freeze training dan golden audio mentah belum tersedia; kesetaraan dengan Kaggle baru diuji pada fitur NPZ.",
+          "Ambang peringatan mutu adalah usulan engineering terpisah, bukan parameter atau hasil validasi model."
+        ],
+        "quality_policy": {
+          "silence_dbfs": -50.0,
+          "silence_fraction": 0.9,
+          "low_level_dbfs": -35.0,
+          "clipping_amplitude": 0.999,
+          "clipping_fraction": 0.01,
+          "frame_ms": 20,
+          "short_duration_seconds": 3.75
+        },
+        "quality_policy_status": "proposed_engineering_defaults",
+        "raw_audio_parity": "unverified",
+        "processing_seconds": 4.1088932999409735
+      },
+      "matched_npz_reference": true
+    }
+  ],
+  "browser_version": "157.0.8103.39",
+  "status": "completed"
+}

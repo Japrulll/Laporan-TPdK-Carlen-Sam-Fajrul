@@ -1,0 +1,42 @@
+% Pengaturan tata letak laporan; kelas asli ta-sti.cls tidak diubah.
+\DeclareQuoteAlias{english}{indonesian}
+\DefineBibliographyStrings{english}{andothers={dkk\adddot}}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setlength{\emergencystretch}{3em}
+
+% Sediakan ruang untuk nomor subsubbab dengan komponen dua digit.
+\addtolength{\cftsubsubsecnumwidth}{1em}
+
+% Label daftar diukur dari label terlebar, bukan menggunakan spasi negatif.
+\setlist[enumerate]{leftmargin=*,listparindent=0pt,topsep=6pt,
+  partopsep=0pt,itemsep=4pt,parsep=0pt}
+\setlist[itemize]{leftmargin=*,listparindent=0pt,topsep=4pt,
+  partopsep=0pt,itemsep=2pt,parsep=0pt}
+
+% Kolom paragraf memungkinkan pembungkusan teks tanpa keluar batas tabel.
+\usepackage{ragged2e}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newlength{\tablecontentwidth}
+% Kompatibilitas longtable pada kernel LaTeX 2025-11.
+% https://github.com/latex3/latex2e/issues/1907
+\makeatletter
+\patchcmd{\LT@output}{\vss}{\vskip 0pt plus \maxdimen minus \normalbaselineskip}{}{}
+\patchcmd{\LT@output}{\vss}{\vskip 0pt plus \maxdimen minus \normalbaselineskip}{}{}
+\makeatother
+\AtBeginEnvironment{table}{\small\singlespacing}
+\AtBeginEnvironment{longtable}{\small\singlespacing}
+\AtBeginBibliography{\small\singlespacing
+  \setlength{\emergencystretch}{2em}}
+
+% Batasi perpindahan float tanpa memaksa setiap tabel ke halaman baru.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.7}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}

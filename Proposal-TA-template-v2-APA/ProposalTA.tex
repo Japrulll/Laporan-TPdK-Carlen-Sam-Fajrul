@@ -1,7 +1,13 @@
 % !TeX root = ProposalTA.tex
+% !TeX program = xelatex
+% !BIB program = biber
+\PassOptionsToPackage{english,main=indonesian}{babel}
 \documentclass{ta-sti} % This automatically loads the class and all formatting
 
+\input{format-laporan.tex}
 \addbibresource{daftar-pustaka.bib}
+\addbibresource{sitasi-terpulihkan.bib}
+\addbibresource{sitasi-whisper.bib}
 \usepackage{tikz}
 \usetikzlibrary{positioning, arrows.meta, shapes, calc}
 \usepackage{pgfplots}
@@ -44,6 +50,7 @@
 % BAGIAN UTAMA DOKUMEN
 % ==========================================
 \mainmatter
+\titlespacing{\chapter}{0pt}{0pt}{5pt}
 \addtocontents{toc}{\protect\setlength{\cftbeforechapskip}{10pt}}
 \addtocontents{toc}{\protect\renewcommand{\protect\cftchapfont}{\protect\bfseries}}
 \addtocontents{toc}{\protect\renewcommand{\protect\cftchappagefont}{\protect\bfseries}}

@@ -24,7 +24,7 @@ Dalam TPdK ini, audio berperan sebagai data primer yang diolah dan nantinya dila
 
 Spektrogram adalah citra dua dimensi yang memuat grafik representasi gelombang suara (\textit{waveform}) terhadap waktu. Umumnya, grafik ini menempatkan frekuensi suara pada sumbu-Y dan waktu pada sumbu-X \autocite{app16020572}. Spektrogram direpresentasikan sebagai matriks vektor frekuensi bertumpuk yang tiap tumpukannya mewakili magnitudo frekuensi pada bingkai waktu singkat (\textit{analysis frame}). Pembentukkan spektrogram diilustrasikan pada Gambar \ref{fig:form_spectrogram}.
 
-\begin{figure}[h]
+\begin{figure}[!htbp]
   \centering
   \caption{Proses Pembentukkan Spektrogram \autocite{app16020572}} 
 	\label{fig:form_spectrogram}
@@ -85,7 +85,12 @@ Selain itu, \textcite{furht1994overview} juga menuturkan bahwa dalam praktiknya,
 
 ADADeH memposisikan sistem multimedia melalui alur pengolahan data audio. Alur ini setidaknya meliputi akuisisi, prapemrosesan, analisis model, dan penyajian model. Pada tahap akuisisi, data audio diterima dalam format FLAC (Subbab \ref{data_audio}) pada cuplikan tertentu (2,5--12,5 detik) yang konsisten. Selanjutnya data diolah pada tahap prapemrosesan dengan didekode ke plot gelombang audio (\textit{waveform}), diseragamkan menjadi satu kanal dengan \textit{sampling rate} dan durasi tetap, diurai dalam beberapa potongan (\textit{chunks}), kemudian ditransformasi melalui \textit{Short-Time Fourier transform} (STFT) dan \textit{filter bank} mel, dikonversi ke skala logaritmik (dB), serta dinormalisasi menggunakan statistik data latih untuk menghasilkan \textit{mel-spectrogram}. Selanjutnya \textit{mel-spectrogram} akan dilatih pada model DL untuk tugas klasifikasi.
 
-Pada tahap analisis model, \textit{mel-spectrogram} $\mathbf{X} \in \mathbb{R}^{M \times T}$, dengan $M$ jumlah \textit{mel bin} dan $T$ jumlah \textit{frame} waktu, diperlakukan sebagai citra satu kanal dan diproses oleh \textit{convolutional neural network} (CNN). Lapisan konvolusi mengekstraksi fitur lokal dengan menggeser filter berukuran $k_h \times k_w$ pada spektrogram, diikuti fungsi aktivasi ReLU (Persamaan~\ref{eq:conv}). Fitur yang dihasilkan diringkas oleh lapisan \textit{pooling} dan diteruskan ke lapisan \textit{fully connected} yang menghasilkan satu nilai skalar $z$ (\textit{logit}).
+Pada tahap analisis model, mel-spectrogram diperlakukan sebagai citra satu kanal dan diproses oleh convolutional neural network (CNN). Lapisan konvolusi mengekstraksi fitur lokal, diikuti aktivasi ReLU. Fitur diringkas oleh pooling dan diteruskan ke lapisan fully connected. Implementasi CNN ADADeH menggunakan dua logit dan softmax, lalu mengambil probabilitas kelas fake. Sebagai dasar klasifikasi biner, skema satu logit dengan sigmoid dijelaskan berikut; skema ini juga relevan dengan classifier Logistic Regression pada eksperimen pembanding, bukan aktivasi keluaran CNN yang diimplementasikan.
+
+Representasi masukan ditulis sebagai $\mathbf{X}\in\mathbb{R}^{M\times T}$,
+dengan $M$ jumlah mel bin dan $T$ jumlah frame waktu. Filter konvolusi
+berukuran $k_h\times k_w$ menggabungkan nilai lokal masukan untuk menghasilkan
+peta fitur $Z_k$; operasi konvolusi dengan aktivasi ReLU dirumuskan berikut.
 
 \begin{align}
   Z_k[i,j] = \max\left(0,\; b_k + \sum_{c=1}^{C_{\mathrm{in}}} \sum_{m=0}^{k_h-1} \sum_{n=0}^{k_w-1} W_k[c,m,n]\, X_c[i+m,\, j+n]\right)
@@ -93,7 +98,7 @@ Pada tahap analisis model, \textit{mel-spectrogram} $\mathbf{X} \in \mathbb{R}^{
 \end{align}
 \eqcaption{Persamaan Lapisan Konvolusi dengan Aktivasi ReLU}
 
-Nilai tersebut dikonversi menjadi probabilitas audio \textit{deepfake} $p$ menggunakan fungsi sigmoid (Persamaan~\ref{eq:sigmoid}).
+Pada skema satu logit, nilai skalar $z$ dikonversi menjadi probabilitas kelas positif $p$ melalui fungsi sigmoid.
 
 \begin{align}
   p = \sigma(z) = \frac{1}{1 + e^{-z}}
@@ -106,14 +111,14 @@ Kemudian label prediksi $\hat{y}$ ditentukan dengan membandingkan $p$ terhadap a
 \begin{align}
   \hat{y} =
   \begin{cases}
-    1 & \text{jika } p \geq \tau \\
-    0 & \text{jika } p < \tau
+    1 & \text{jika } p > \tau \\
+    0 & \text{jika } p \leq \tau
   \end{cases}
   \label{eq:threshold}
 \end{align}
 \eqcaption{Persamaan Penentuan Label Prediksi}
 
-Selama pelatihan, parameter model dioptimasi dengan meminimalkan \textit{binary cross-entropy} (Persamaan~\ref{eq:bce}).
+Pada skema keluaran sigmoid, dasar fungsi objektif klasifikasi biner adalah binary cross-entropy. CNN ADADeH menggunakan sparse categorical cross-entropy untuk dua kelas dengan keluaran softmax; bentuk implementasinya dibahas pada Bab IV.
 
 \begin{align}
   \mathcal{L} = -\frac{1}{N} \sum_{i=1}^{N} \left[ y_i \log p_i + (1 - y_i) \log (1 - p_i) \right]
@@ -148,7 +153,7 @@ Pelatihan model ADADeH dilakukan pada Kaggle Notebook, yaitu layanan komputasi a
   \item Media penyimpanan. Media ini menyimpan \textit{dataset} audio dan berkas model hasil pelatihan yang nantinya dimuat kembali oleh purwarupa.
 \end{enumerate}
 
-\begin{table}[t]
+\begin{table}[!htbp]
   \centering
   \caption{Spesifikasi perangkat pelatihan model pada Kaggle Notebook}
   \label{tab:spek_training}
@@ -170,7 +175,7 @@ Pelatihan model ADADeH dilakukan pada Kaggle Notebook, yaitu layanan komputasi a
 
 Laptop digunakan untuk menulis kode, menyusun laporan, dan menjalankan purwarupa ADADeH. Berbeda dengan pelatihan, proses prediksi (\textit{inference}) jauh lebih ringan. Model cukup menghitung keluaran satu kali untuk tiap potongan audio tanpa perlu memperbarui parameternya. Oleh karena itu, purwarupa dapat dijalankan pada laptop tanpa GPU khusus. Spesifikasi laptop yang digunakan tersaji pada Tabel \ref{tab:spek_laptop}.
 
-\begin{table}[t]
+\begin{table}[!htbp]
   \centering
   \caption{Spesifikasi laptop pengembangan dan pengujian}
   \label{tab:spek_laptop}
@@ -228,7 +233,8 @@ Seluruh perangkat lunak yang digunakan pada TPdK ini bersifat sumber terbuka (\t
 \label{sw_dl}
 
 \begin{enumerate}[(a).]
-  \item PyTorch. Pustaka ini digunakan untuk membangun dan melatih model CNN \autocite{paszke2019pytorch}. PyTorch menyediakan lapisan-lapisan siap pakai seperti konvolusi, \textit{pooling}, dan \textit{fully connected}, serta fungsi \textit{binary cross-entropy} pada Persamaan \ref{eq:bce}. Selain itu, PyTorch menghitung gradien secara otomatis sehingga penulis tidak perlu menurunkan rumus pembaruan parameter secara manual.
+  \item PyTorch. Pustaka pembelajaran mendalam ini mendukung perhitungan tensor dan gradien otomatis \autocite{paszke2019pytorch}. Pada implementasi ADADeH, PyTorch dan TorchAudio dipakai untuk prapemrosesan waveform, sedangkan eksperimen pembanding menggunakan runtime Whisper berbasis PyTorch tanpa pembaruan bobot.
+  \item TensorFlow/Keras. Model CNN utama dibangun, dilatih, dan disimpan menggunakan TensorFlow/Keras. Keluaran model menggunakan softmax dua kelas; rincian blok dan pelatihannya dibahas pada Bab IV.
   \item CUDA dan cuDNN. Keduanya adalah perangkat lunak dari NVIDIA yang menghubungkan PyTorch dengan GPU. Tanpa keduanya, PyTorch hanya dapat berjalan di CPU. Pada Kaggle Notebook, CUDA dan cuDNN sudah terpasang.
 \end{enumerate}
 
@@ -245,7 +251,7 @@ Seluruh perangkat lunak yang digunakan pada TPdK ini bersifat sumber terbuka (\t
 
 Antarmuka purwarupa dibangun dengan Streamlit, yaitu kerangka kerja Python untuk membuat aplikasi web sederhana tanpa perlu menulis HTML, CSS, atau JavaScript \autocite{streamlit2026docs}. Melalui antarmuka ini, pengguna mengunggah rekaman audio dari peramban (\textit{browser}). Sistem kemudian menjalankan seluruh alur pengolahan dan menampilkan label prediksi beserta skor keyakinannya. Cara peramban dan aplikasi saling bertukar data akan dibahas pada Subbab \ref{protocol}.
 
-\begin{table}[t]
+\begin{table}[!htbp]
   \centering
   \caption{Ringkasan perangkat lunak yang digunakan pada ADADeH}
   \label{tab:software}
@@ -260,7 +266,8 @@ Antarmuka purwarupa dibangun dengan Streamlit, yaitu kerangka kerja Python untuk
     librosa             & (isi) & Prapemrosesan audio dan pembentukan \textit{mel-spectrogram} \\
     SoundFile           & (isi) & Dekode berkas FLAC \\
     NumPy               & (isi) & Penyimpanan dan pengolahan data dalam bentuk larik \\
-    PyTorch             & (isi) & Pembangunan dan pelatihan model CNN \\
+    PyTorch/TorchAudio  & (isi) & Prapemrosesan waveform dan runtime Whisper beku \\
+    TensorFlow/Keras     & -- & Pembangunan, pelatihan, dan penyimpanan CNN \\
     CUDA dan cuDNN      & (isi) & Penghubung PyTorch dengan GPU \\
     scikit-learn        & (isi) & Pembagian data dan penghitungan metrik evaluasi \\
     Matplotlib          & (isi) & Visualisasi data dan hasil pelatihan \\
@@ -273,6 +280,7 @@ Protokol komunikasi mengatur pertukaran data antarkomponen sistem, termasuk cara
 
 \subsection{Arsitektur Klien--Server dan Transportasi Data}
 \label{arsitektur_klien}
+\label{protocol}
 
 Streamlit menggunakan arsitektur klien--server. Peramban menjadi klien yang menampilkan antarmuka, sedangkan program Python menjadi server yang menjalankan komputasi. Ketika purwarupa dijalankan secara lokal, kedua peran tersebut dapat berada pada komputer yang sama. Jika diakses melalui jaringan, perangkat pengguna dan komputer server dapat terpisah \autocite{streamlit2026docs}. Pada rancangan ADADeH, prapemrosesan audio dan prediksi CNN berlangsung di server sehingga perangkat pengguna cukup mengirim rekaman dan menampilkan hasil.
 
@@ -290,7 +298,7 @@ HTTPS melindungi komunikasi HTTP melalui \textit{Transport Layer Security} (TLS)
 
 WebSocket menyediakan kanal komunikasi dua arah yang tetap terbuka setelah proses pembentukan koneksi atau \textit{handshake}. Pada mekanisme yang dijelaskan RFC 6455, koneksi diawali dengan permintaan HTTP untuk beralih ke protokol WebSocket. Setelah diterima, klien dan server dapat saling mengirim pesan melalui koneksi tersebut. Skema alamat \texttt{ws} digunakan untuk WebSocket, sedangkan \texttt{wss} menambahkan perlindungan TLS \autocite{fette2011websocket}.
 
-\begin{table}[t]
+\begin{table}[!htbp]
   \centering
   \caption{Peran protokol komunikasi pada rancangan ADADeH}
   \label{tab:protokol}
@@ -339,9 +347,9 @@ Detektor mempelajari pola yang membedakan kedua kelas dari contoh berlabel. Repr
 
 CNN memproses masukan melalui lapisan konvolusi untuk menghasilkan peta fitur. Pada konvolusi dua dimensi, setiap filter menggabungkan nilai dari wilayah lokal masukan dengan bobot yang dipelajari. Ukuran filter, langkah pergeseran atau \textit{stride}, dan penambahan nilai pada tepi atau \textit{padding} menentukan wilayah yang diproses serta dimensi keluaran \autocite{pytorch2026conv2d}. Pada ADADeH, masukan berupa spektrogram satu kanal dengan sumbu frekuensi dan waktu sebagaimana dijelaskan pada Subsubbab \ref{proc_spektrogram}.
 
-Susunan model pada Subbab \ref{sist_mulmed} menggabungkan konvolusi dan aktivasi ReLU, peringkasan melalui \textit{pooling}, serta lapisan \textit{fully connected} untuk menghasilkan \textit{logit}. Konvolusi dan ReLU mengikuti Persamaan \ref{eq:conv}, sedangkan sigmoid pada Persamaan \ref{eq:sigmoid} mengubah \textit{logit} menjadi skor $p$ untuk kelas \textit{deepfake}. Keputusan klasifikasi kemudian mengikuti ambang pada Persamaan \ref{eq:threshold}. Dengan susunan ini, ekstraksi fitur dan klasifikasi dapat dipelajari dalam satu model.
+Susunan CNN menggabungkan konvolusi dan ReLU, peringkasan melalui pooling, serta lapisan fully connected. Implementasi model utama menghasilkan dua logit yang dikonversi oleh softmax menjadi probabilitas kelas real dan fake. Probabilitas kelas fake dibandingkan dengan ambang validasi untuk menentukan keputusan. Sigmoid yang dijelaskan sebelumnya merupakan dasar skema classifier biner satu logit dan tidak dipakai sebagai aktivasi keluaran CNN utama.
 
-PyTorch mendukung pembangunan model dan penghitungan gradien secara otomatis \autocite{paszke2019pytorch}. Selama pelatihan, bobot diperbarui untuk mengurangi \textit{binary cross-entropy} pada Persamaan \ref{eq:bce}. Pada tahap prediksi, bobot yang telah dipelajari digunakan untuk menghitung keluaran rekaman baru. Pengaturan model dipilih melalui validasi sebagaimana dijelaskan pada Subbab \ref{pemisahan_data}.
+Pada pelatihan CNN, bobot diperbarui untuk mengurangi sparse categorical cross-entropy, sedangkan pada prediksi bobot tetap digunakan untuk menghitung keluaran rekaman baru. Pada eksperimen pembanding, Whisper dibekukan dan hanya Logistic Regression yang dilatih. Pengaturan model serta ambang kedua pipeline dipilih melalui validasi, bukan data uji.
 
 \subsection{Pemisahan Data untuk Pelatihan dan Evaluasi}
 \label{pemisahan_data}
@@ -378,6 +386,8 @@ Akurasi menunjukkan proporsi seluruh prediksi yang benar. Presisi $P$ menunjukka
 EER diperoleh dengan memvariasikan ambang skor. Pada data berhingga, titik kesamaan dapat diperkirakan melalui interpolasi atau pendekatan titik terdekat \autocite{delgado2021asvspoof}. Ambang untuk menghitung EER pada data uji merupakan bagian pengukuran metrik, sedangkan ambang operasi purwarupa dipilih menggunakan data validasi. Kriteria Bab \ref{chap:pendahuluan}, yaitu akurasi dan F1 minimal 90\% serta EER maksimal 10\%, tetap merupakan target sampai dibuktikan melalui pengujian.
 
 Skor keyakinan yang ditampilkan juga perlu dibedakan dari frekuensi kebenaran prediksi. Jaringan saraf dapat menghasilkan skor tinggi yang belum terkalibrasi dengan baik \autocite{guo2017calibration}. Oleh karena itu, skor ADADeH perlu disajikan sebagai keluaran model, dan hasil klasifikasi digunakan sebagai indikasi awal sesuai batasan pada Bab \ref{chap:pendahuluan}.
+
+\input{sections/dasar-whisper.tex}
 
 
 

@@ -28,6 +28,11 @@ yang mereproduksi baseline notebook sekaligus melengkapi metrik Equal Error Rate
 notebook pengembangan ADADeH dan kode sumber paket \texttt{adadeh} pada aplikasi
 yang telah dibangun.
 
+Eksperimen tambahan membandingkan CNN dengan Whisper tiny.en beku yang
+diagnostik transkripsinya digunakan oleh Logistic Regression. Hasil kedua
+pipeline diukur pada split berkas yang sama, tanpa melatih ulang CNN dan tanpa
+fine-tuning Whisper; metode dan hasilnya dibahas pada bagian eksperimen pembanding.
+
 \section{Desain Sistem}
 \label{sec:desain-sistem}
 
@@ -66,6 +71,7 @@ kebutuhan fungsional yang dipenuhinya.
 
 \begin{figure}[htbp]
   \centering
+  \scalebox{0.9}{%
   \begin{tikzpicture}[
       font=\small,
       node distance=6mm and 8mm,
@@ -104,7 +110,7 @@ kebutuhan fungsional yang dipenuhinya.
     \draw[arrow] (agregasi) -- (label);
     \draw[arrow] (label) -- (tampil);
     \draw[arrow] (tampil) -- (hapus);
-  \end{tikzpicture}
+  \end{tikzpicture}}
   \caption{Alur Proses Sistem ADADeH dari Unggahan hingga Penyajian Hasil}
   \label{fig:alur-proses}
 \end{figure}
@@ -113,7 +119,7 @@ kebutuhan fungsional yang dipenuhinya.
   \centering
   \caption{Pemetaan Tahap Alur Proses terhadap Kebutuhan Fungsional}
   \label{tab:pemetaan-alur-kf}
-  \begin{tabular}{@{}cll@{}}
+  \begin{tabularx}{\linewidth}{@{}cXp{2.7cm}@{}}
     \toprule
     \textbf{Tahap} & \textbf{Deskripsi} & \textbf{KF Terkait} \\
     \midrule
@@ -126,7 +132,7 @@ kebutuhan fungsional yang dipenuhinya.
     7 & Agregasi skor $\bar{p}$ dan penentuan label dengan ambang $\tau$ & KF-07 \\
     8 & Penyajian label, skor keyakinan, dan keterangan batasan & KF-08, KF-09, KF-10 \\
     \bottomrule
-  \end{tabular}
+  \end{tabularx}
 \end{table}
 
 Tahap 1 sampai 7 berjalan otomatis tanpa keterlibatan pengguna, sesuai prinsip
@@ -153,7 +159,7 @@ indikasi awal. Tabel \ref{tab:elemen-keluaran} merinci setiap elemen keluaran.
   \centering
   \caption{Elemen Keluaran ADADeH bagi Pengguna}
   \label{tab:elemen-keluaran}
-  \begin{tabular}{@{}p{3.1cm}p{7.6cm}l@{}}
+  \begin{tabularx}{\linewidth}{@{}p{3.0cm}Xp{2.4cm}@{}}
     \toprule
     \textbf{Elemen} & \textbf{Isi} & \textbf{KF/KP Terkait} \\
     \midrule
@@ -167,7 +173,7 @@ indikasi awal. Tabel \ref{tab:elemen-keluaran} merinci setiap elemen keluaran.
     Ringkasan terunduh & Nama berkas, durasi, waktu pemeriksaan, nilai \textit{hash}
     SHA-256, label, skor, versi model, dan keterangan batasan & KF-11, KP-09 \\
     \bottomrule
-  \end{tabular}
+  \end{tabularx}
 \end{table}
 
 Urutan penyajian mengikuti pedoman interaksi manusia--AI pada Subsubbab III.2.2
@@ -296,7 +302,7 @@ hasil.
   \centering
   \caption{Modul Penyusun Paket \texttt{adadeh}}
   \label{tab:modul-pemrosesan}
-  \begin{tabular}{@{}p{3.1cm}p{6.8cm}p{2.1cm}@{}}
+  \begin{tabularx}{\linewidth}{@{}p{3.5cm}Xp{2.0cm}@{}}
     \toprule
     \textbf{Modul} & \textbf{Tanggung Jawab} & \textbf{KF/KNF} \\
     \midrule
@@ -328,7 +334,7 @@ hasil.
     kemajuan, hasil, tombol unduh, serta memuat model satu kali melalui
     \texttt{st.cache\_resource} & KF-01, KF-08, KF-09, KP-01 \\
     \bottomrule
-  \end{tabular}
+  \end{tabularx}
 \end{table}
 
 \subsection{Arsitektur Model Klasifikasi CNN}
@@ -501,8 +507,10 @@ Streamlit yang dapat diakses pengguna, sesuai arsitektur pada Subbab
 \subsection{Lingkungan dan Pustaka Implementasi}
 \label{subsec:lingkungan-implementasi}
 
-Implementasi dikerjakan pada Kaggle Notebook dengan akselerator GPU NVIDIA Tesla
-T4, sejalan dengan Tabel II.1. Pustaka yang digunakan pada tahap akuisisi data,
+Pengembangan model dan eksperimen pembanding dikerjakan pada Kaggle Notebook
+dengan akselerator GPU. Jenis GPU dan kapasitas VRAM run pembanding tidak
+tercatat dalam metadata, sehingga tidak dinyatakan sebagai spesifikasi terukur.
+Pustaka yang digunakan pada tahap akuisisi data,
 pra-pemrosesan, pemodelan, dan evaluasi dirangkum pada Tabel
 \ref{tab:pustaka-implementasi}.
 
@@ -510,7 +518,7 @@ pra-pemrosesan, pemodelan, dan evaluasi dirangkum pada Tabel
   \centering
   \caption{Pustaka yang Digunakan pada Implementasi ADADeH}
   \label{tab:pustaka-implementasi}
-  \begin{tabular}{@{}lp{9.3cm}@{}}
+  \begin{tabularx}{\linewidth}{@{}lX@{}}
     \toprule
     \textbf{Pustaka} & \textbf{Peran pada Implementasi} \\
     \midrule
@@ -528,12 +536,12 @@ pra-pemrosesan, pemodelan, dan evaluasi dirangkum pada Tabel
     \texttt{Matplotlib} & Memvisualisasikan \textit{waveform} dan mel-spectrogram selama
     eksplorasi data \\
     \bottomrule
-  \end{tabular}
+  \end{tabularx}
 \end{table}
 
 \paragraph{Catatan penyesuaian implementasi.}
-Subsubbab II.3.2.3 merencanakan PyTorch sebagai pustaka utama pembangunan model
-CNN. Pada pelaksanaannya, PyTorch (melalui \texttt{torchaudio}) tetap dipakai untuk
+Pembagian peran pustaka pada implementasi membedakan pemrosesan audio dan
+pembangunan CNN. PyTorch (melalui \texttt{torchaudio}) dipakai untuk
 mendekode dan menyeragamkan \textit{sampling rate} audio, tetapi model CNN
 akhirnya dibangun dan dilatih dengan TensorFlow/Keras. Penyesuaian ini diambil
 karena API \texttt{Sequential} Keras mempermudah penyusunan blok konvolusi yang
@@ -601,8 +609,9 @@ validasi, dan uji dilakukan pada tingkat \emph{berkas} (bukan tingkat potongan),
 dengan rasio mendekati 70:15:15 dari 1.866 rekaman, menghasilkan 1.306 berkas latih,
 280 berkas validasi, dan 280 berkas uji. Pembagian pada tingkat berkas ini memastikan
 seluruh potongan yang berasal dari satu rekaman berada pada subset data yang sama,
-sehingga mencegah kebocoran data (\textit{data leakage}) sebagaimana ditekankan pada
-Subsubbab II.4.3.
+sehingga potongan dari satu rekaman tidak tersebar antara data latih dan uji.
+Pemisahan ini tidak dengan sendirinya membuktikan pemisahan pembicara atau
+sumber, sehingga generalisasi terhadap sumber baru tetap menjadi keterbatasan.
 
 Mel-spectrogram untuk setiap subset dibentuk melalui fungsi \texttt{build\_split}
 yang memanggil fungsi ekstraksi fitur (Subsubbab
@@ -634,6 +643,7 @@ ke berkas \texttt{.npz} terkompresi (\texttt{train.npz}, \texttt{val.npz},
   \centering
   \caption{Komposisi Data Latih, Validasi, dan Uji (Tingkat Berkas dan Potongan)}
   \label{tab:komposisi-split}
+  \setlength{\tabcolsep}{5pt}
   \begin{tabular}{@{}lrrrr@{}}
     \toprule
     \textbf{Subset} & \textbf{Berkas} & \textbf{Potongan} & \textbf{Potongan asli (\textit{real})} &
@@ -677,6 +687,7 @@ max_chunk  = 4
   \centering
   \caption{Parameter Pemotongan dan Ekstraksi Mel-Spectrogram}
   \label{tab:parameter-pemotongan}
+  \setlength{\tabcolsep}{5pt}
   \begin{tabular}{@{}llr@{}}
     \toprule
     \textbf{Parameter} & \textbf{Keterangan} & \textbf{Nilai} \\
@@ -1036,8 +1047,10 @@ melalui modul \texttt{evaluation.py} pada aplikasi (dibahas pada Subsubbab
 linear pada kurva ROC sesuai Persamaan II.7, yaitu titik potong ketika
 \textit{false positive rate} sama dengan \textit{false negative rate}. EER sebesar
 $0{,}99\%$ pada tingkat potongan dan $1{,}43\%$ pada tingkat berkas menunjukkan
-bahwa kesalahan klasifikasi hanya terjadi pada sebagian kecil dari seratus
-rekaman, konsisten dengan cara verifikasi KNF-01 pada Tabel III.8.
+kemampuan pemisahan kelas pada titik operasi ketika FPR dan FNR sama.
+Titik tersebut berbeda konsep dari ambang hasil validasi yang digunakan untuk
+matriks konfusi; EER tidak boleh langsung dianggap sebagai rasio kesalahan pada
+ambang operasi purwarupa.
 
 Matriks konfusi pada kedua tabel juga menunjukkan pola yang konsisten: tidak ada
 rekaman deepfake yang salah diklasifikasikan sebagai asli (\textit{false negative}
@@ -1047,6 +1060,8 @@ ADADeH untuk memberi indikasi awal bagi korban (Bab I), pola kesalahan seperti i
 relatif lebih aman dibandingkan sebaliknya, karena model pada tahap pengujian ini
 cenderung lebih waspada terhadap deepfake daripada meloloskannya sebagai suara
 asli.
+
+\input{sections/evaluasi-whisper.tex}
 
 \subsection{Implementasi Penyimpanan Artefak Model}
 \label{subsec:implementasi-penyimpanan}
@@ -1103,12 +1118,12 @@ sebelum satu \textit{sample} audio pun diproses lebih jauh:
   jumlah kanal, \textit{sampling rate}) diperiksa melalui \texttt{ffprobe}
   sebelum dekode penuh dijalankan, sehingga berkas yang jelas tidak valid dapat
   ditolak lebih awal (KF-02).
-  \item \textbf{Dekode terisolasi proses.} Dekode audio sesungguhnya (melalui
-  TorchCodec) dijalankan pada \textit{subprocess} terpisah dengan batas waktu 45
-  detik dan batas sumber daya (memori dan CPU), sehingga berkas yang dirancang
-  untuk menyebabkan dekoder mengonsumsi sumber daya tak terbatas
-  (\textit{denial-of-service}) tidak dapat memengaruhi proses utama aplikasi
-  (KNF-03, KNF-06).
+  \item \textbf{Dekode pada proses terpisah.} Dekode audio melalui TorchCodec
+  dijalankan pada subprocess dengan batas waktu 45 detik, disertai pemeriksaan
+  jumlah kanal, sampling rate, dan estimasi ukuran audio terdekode. Pemeriksaan
+  operasional tersebut bukan sandbox sistem operasi dengan jaminan pembatasan
+  CPU dan memori menyeluruh; risiko penggunaan sumber daya berlebihan pada
+  tahap lain, termasuk resampling, tetap menjadi batas purwarupa.
 \end{enumerate}
 
 Keempat lapis ini menjalankan Tahap 1 pada Gambar \ref{fig:alur-proses} secara
@@ -1236,6 +1251,8 @@ maupun data antara (waveform dan mel-spectrogram sementara) tidak pernah
 dituliskan ke penyimpanan permanen di luar sesi pemrosesan yang sedang
 berjalan.
 
+\input{sections/dokumentasi-web.tex}
+
 \subsection{Implementasi Evaluasi Purwarupa dan Reproduksi \textit{Baseline}}
 \label{subsec:implementasi-evaluasi-app}
 
@@ -1318,12 +1335,23 @@ menjalankannya (Subbab \ref{sec:arsitektur-sistem}), dan implementasi purwarupa
 yang telah dikerjakan secara lengkap, mulai dari akuisisi data dan pelatihan
 model pada notebook hingga aplikasi Streamlit yang telah dibangun dan dapat
 dijalankan pengguna (Subbab \ref{sec:implementasi}). Model CNN yang dihasilkan
-mencapai akurasi dan F1 di atas $99\%$ pada data uji, melampaui target minimal
-$90\%$ pada Bab I, dengan model yang ringan (sekitar 110 ribu parameter) sesuai
+mencapai akurasi $98{,}82\%$ dan F1 kelas fake $98{,}54\%$ pada tingkat potongan,
+serta akurasi $98{,}57\%$ dan F1 kelas fake $98{,}59\%$ pada tingkat berkas,
+melampaui target minimal $90\%$ pada Bab I. Model berukuran sekitar 110 ribu parameter, sesuai
 pertimbangan sumber daya pada Subbab III.3; EER yang dihitung kemudian melalui
 modul evaluasi aplikasi (Subsubbab \ref{subsec:implementasi-evaluasi-app})
 sebesar $0{,}99\%$ pada tingkat potongan dan $1{,}43\%$ pada tingkat berkas
-memperkuat kesimpulan bahwa kedua kelas dapat dipisahkan dengan sangat baik.
+melengkapi evaluasi kemampuan pemisahan kelas pada split uji ini.
+
+Sebagai pembanding, Whisper tiny.en beku dengan tiga diagnostik transkripsi
+dan Logistic Regression mencapai akurasi $67{,}85\%$ pada tingkat potongan
+dan $69{,}64\%$ pada tingkat berkas. F1 kelas fake masing-masing sebesar
+$62{,}18\%$ dan $69{,}53\%$. Hasil tersebut lebih rendah daripada CNN pada
+split yang sama dan belum mencapai target akurasi serta F1 $90\%$.
+Kesimpulan ini terbatas pada pipeline diagnostik transkripsi yang diuji,
+bukan seluruh pendekatan berbasis Whisper. Tidak ada fine-tuning Whisper,
+pelatihan ulang CNN, atau pemilihan ambang berdasarkan data uji dalam
+eksperimen pembanding tersebut.
 
 Antarmuka Streamlit beserta integrasinya dengan modul inferensi -- yang pada
 versi sebelumnya bab ini masih berstatus belum diimplementasikan -- telah
@@ -1334,7 +1362,7 @@ serta pelaporan hasil yang dapat diunduh (Subsubbab
 \ref{subsec:implementasi-audio} sampai \ref{subsec:implementasi-pengujian}).
 Meskipun demikian, sejalan dengan dokumentasi pengembangan aplikasi, purwarupa
 ini tetap berstatus \textit{checkpoint} pengembangan dan bukan rilis produksi,
-dengan sejumlah pembatasan yang menjadi acuan pekerjaan pada Bab V:
+dengan sejumlah pembatasan yang menjadi acuan pengembangan lanjutan:
 
 \begin{itemize}
   \item Masukan hanya berupa unggahan satu berkas melalui peramban; perekaman
@@ -1355,7 +1383,8 @@ dengan sejumlah pembatasan yang menjadi acuan pekerjaan pada Bab V:
   bersih secara penuh.
 \end{itemize}
 
-Keempat pembatasan di atas bersifat jujur dan dapat ditindaklanjuti, bukan
-kegagalan desain: keempatnya berasal dari keputusan sadar untuk membatasi
-cakupan purwarupa demi keamanan dan kesederhanaan implementasi pada tahap ini,
-sejalan dengan sifat iteratif pendekatan CRISP-DM pada Bab I.
+Pembatasan tersebut menjadi dasar pengembangan lanjutan. Keberhasilan metrik
+CNN pada dataset ini tidak dengan sendirinya membuktikan seluruh kebutuhan
+nonfungsional, keamanan penerapan publik, generalisasi pada sumber baru,
+atau keterpahaman hasil oleh pengguna. Evaluasi terhadap aspek-aspek tersebut
+tetap diperlukan secara terpisah.

@@ -1,0 +1,33 @@
+{
+  "name": "CNN lama",
+  "origin": "Output sel 17 notebook asli; CM/AUC direproduksi lokal dari model beku.",
+  "source_notebook_sha256": "6cd94c9c6a5d8e96be1c53428ff6ce07326664d57e29a73c256236a4b9b3f62e",
+  "model_sha256": "adffd47c27d7dd14eca8d91e4de22dc366ab5d92d4e51c02138ab04e0863eb30",
+  "threshold": 0.5099999999999999,
+  "chunk": {
+    "confusion_matrix": [
+      [
+        299,
+        6
+      ],
+      [
+        0,
+        202
+      ]
+    ],
+    "roc_auc": 0.9987015094952119
+  },
+  "file": {
+    "confusion_matrix": [
+      [
+        136,
+        4
+      ],
+      [
+        0,
+        140
+      ]
+    ],
+    "roc_auc": 0.9971428571428571
+  }
+}

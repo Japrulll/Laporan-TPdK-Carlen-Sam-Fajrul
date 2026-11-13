@@ -1,6 +1,62 @@
 \cleardoublepage
-\chapter{\textit{SOURCE CODE}}
-\section{Perangkat Lunak untuk Akuisisi Data dari Sensor Ultrasonik}
-% \lstinputlisting[language=Python, caption=Binary search code]{listings/binary-search-python.tex}  
-\section{Perangkat Lunak untuk Pengolahan Data Akuisisi dan Visualisasi Hasil Pengukuran Jarak} 
-asdjfkjashdkjfas
+\chapter{Reproduksi Eksperimen Pembanding Whisper}
+\label{app:eksperimen-whisper}
+
+\section{Lingkungan dan Artefak Eksperimen}
+
+Eksperimen pada Subsubbab~\ref{subsec:eksperimen-whisper} dijalankan di Kaggle
+dengan GPU dan konfigurasi FP16. Jenis GPU, jumlah inti CPU, kapasitas RAM,
+dan kapasitas VRAM tidak dicatat dalam metadata run, sehingga tidak dinyatakan
+sebagai spesifikasi perangkat yang terverifikasi. Versi berikut khusus untuk
+run pembanding, bukan versi lingkungan pelatihan CNN lama.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Versi Lingkungan Eksekusi Pembanding Whisper}
+  \label{tab:versi-whisper}
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    \textbf{Komponen} & \textbf{Versi tercatat} \\
+    \midrule
+    Python & \texttt{3.13.16} \\
+    \texttt{openai-whisper} & \texttt{20250625} \\
+    PyTorch dan TorchAudio & \texttt{2.11.0+cu130} \\
+    NumPy & \texttt{2.1.3} \\
+    scikit-learn & \texttt{1.6.1} \\
+    librosa & \texttt{0.11.0} \\
+    Hugging Face datasets & \texttt{4.8.5} \\
+    SoundFile & \texttt{0.14.0} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Notebook pembanding mempertahankan 20 sel dengan tahap inisialisasi,
+pra-pemrosesan, ekstraksi diagnostik dan pelatihan classifier, evaluasi,
+serta ekspor. Artefak meliputi fitur dan identitas potongan per subset,
+\texttt{split\_manifest.json}, \texttt{meta.json},
+\texttt{metrics.json}, transkripsi dan diagnostik,
+\texttt{predictions\_chunk.csv}, \texttt{predictions\_file.csv},
+matriks konfusi, serta \texttt{comparison.csv}.
+Model classifier dan scaler disimpan dalam \texttt{whisper\_classifier.joblib};
+berkas tersebut hanya boleh dimuat dari sumber tepercaya. Pemeriksaan hasil
+pada penelitian ini merekonstruksi probabilitas dari parameter JSON tanpa
+memuat joblib. Bobot Whisper, dataset dan artefak besar tidak dimasukkan ke
+riwayat Git.
+
+Untuk reproduksi, dataset dimuat pada revisi yang dicatat dalam metadata,
+kemudian tiga NPZ asli CNN dipasang sebagai input. Notebook menolak hash,
+urutan, label, atau jumlah potongan yang tidak sesuai; scaler dan classifier
+hanya dipelajari dari subset latih. Ambang dipilih dari subset validasi sebelum
+prediksi pada subset uji. Penyesuaian parameter transkripsi untuk eksperimen
+lanjutan juga harus dinilai melalui validasi, bukan hasil uji.
+
+\section{Cuplikan Kode Classifier Pembanding}
+
+Kode Program~\ref{lst:whisper-classifier} diambil dari fungsi classifier dan
+pemilihan ambang dalam notebook pembanding. Masukan berupa tiga diagnostik
+Whisper per potongan; tidak ada pembaruan bobot Whisper pada cuplikan ini.
+
+\begingroup
+\singlespacing
+\lstinputlisting[language=Python, caption={Classifier diagnostik Whisper dan pemilihan ambang dari validation}, label={lst:whisper-classifier}, basicstyle=\ttfamily\scriptsize, breaklines=true]{listings/whisper-classifier.py}
+\endgroup

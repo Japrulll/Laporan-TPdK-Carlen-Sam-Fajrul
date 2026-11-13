@@ -1,0 +1,26 @@
+\subsection{Whisper sebagai Pembanding Eksperimen}
+\label{teori-whisper}
+
+Whisper merupakan model pengenalan ucapan yang menghasilkan transkripsi dan
+menyediakan diagnostik decoding \autocite{openaiWhisperCode}. Keluaran tersebut
+berbeda dari label keaslian rekaman. Dalam eksperimen ADADeH, Whisper
+\texttt{tiny.en} dipakai dalam keadaan beku, sedangkan tiga diagnostik
+transkripsi menjadi masukan classifier Logistic Regression. Pendekatan ini
+bukan klasifikasi real/fake secara langsung oleh Whisper dan tidak melakukan
+fine-tuning bobot Whisper.
+
+Diagnostik yang digunakan adalah \texttt{avg\_logprob},
+\texttt{no\_speech\_prob}, dan \texttt{compression\_ratio}.
+Secara operasional, ketiganya diambil dari hasil decoding tiap potongan audio;
+probabilitas tidak adanya ucapan tidak ditafsirkan sebagai probabilitas
+rekaman palsu. Teks transkripsi hanya disimpan untuk pemeriksaan, bukan fitur
+leksikal. StandardScaler dan classifier menggunakan data latih, sedangkan
+pemilihan ambang menggunakan validasi sebagaimana prinsip pemisahan data pada
+Subbab~\ref{pemisahan_data}.
+
+Perbandingan dengan CNN menggunakan identitas berkas dan cakupan potongan yang
+sama. Meskipun demikian, frontend model berbeda: CNN menerima mel-spectrogram
+beserta normalisasi statistik latihnya, sedangkan Whisper menggunakan
+frontend bawaan model. Evaluasi ini membandingkan dua pipeline yang ditentukan,
+bukan seluruh kemungkinan pemanfaatan model pra-latih. Metode dan hasil
+kuantitatifnya disajikan pada Subsubbab~\ref{subsec:eksperimen-whisper}.

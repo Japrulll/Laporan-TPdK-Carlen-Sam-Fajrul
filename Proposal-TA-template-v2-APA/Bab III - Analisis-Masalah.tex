@@ -1,12 +1,13 @@
 \cleardoublepage
 \chapter{Analisis Kebutuhan}
 \label{chap:analisis-kebutuhan}
+\label{chap:analisis-masalah}
 
 Bab \ref{chap:pendahuluan} telah merumuskan tiga persoalan utama ADADeH, yaitu cara mendeteksi anomali pada rekaman audio, cara merancang \textit{pipeline} dari ekstraksi fitur hingga evaluasi, serta cara menyajikan hasil deteksi kepada masyarakat awam. Bab \ref{chap:dasar-teori} kemudian menyediakan landasan teknisnya, mulai dari representasi \textit{mel-spectrogram}, perangkat yang digunakan, hingga metrik evaluasi. Bab ini menjembatani keduanya dengan menurunkan kebutuhan yang harus dipenuhi ADADeH secara bertahap.
 
 Alur penurunan kebutuhan diilustrasikan pada Gambar \ref{fig:alur_bab3}. Pembahasan diawali dengan metode pengumpulan data pada Subbab \ref{metode_data}, dilanjutkan dengan analisis kebutuhan pengguna pada Subbab \ref{keb_pengguna}. Kebutuhan pengguna tersebut menjadi dasar penilaian alternatif solusi pada Subbab \ref{alt_solusi}. Alternatif terpilih kemudian diterjemahkan menjadi kebutuhan sistem pada Subbab \ref{keb_sistem}, yang menjadi acuan perancangan pada Bab IV.
 
-\begin{figure}[h]
+\begin{figure}[!htbp]
   \centering
   \caption{Alur Penurunan Kebutuhan ADADeH}
   \label{fig:alur_bab3}
@@ -35,7 +36,7 @@ Data pada TPdK ini dikumpulkan melalui studi literatur. Metode ini dipilih karen
 \label{tahap_sl}
 
 Studi literatur dilakukan melalui enam tahap yang tersaji pada Gambar \ref{fig:tahap_sl}. Tahap pertama adalah merumuskan pertanyaan kajian (PK) yang diturunkan dari rumusan masalah (RM) pada Bab \ref{chap:pendahuluan}, yaitu:
-\begin{enumerate}[{PK-}1.]
+\begin{enumerate}[label={PK-\arabic*.},widest*=5,leftmargin=*]
   \item Kondisi dan kendala apa yang dihadapi pengguna awam ketika menerima rekaman suara yang dicurigai sebagai \textit{deepfake}? (RM-1 dan RM-3)
   \item Bagaimana karakteristik rekaman di dunia nyata memengaruhi kinerja detektor \textit{deepfake audio}? (RM-1 dan RM-2)
   \item Bagaimana hasil sistem berbasis AI sebaiknya disajikan kepada pengguna awam? (RM-3)
@@ -43,7 +44,7 @@ Studi literatur dilakukan melalui enam tahap yang tersaji pada Gambar \ref{fig:t
   \item Pendekatan deteksi apa saja yang tersedia beserta kebutuhan sumber dayanya? (RM-1 dan RM-2)
 \end{enumerate}
 
-\begin{figure}[h]
+\begin{figure}[!htbp]
   \centering
   \caption{Tahapan Studi Literatur}
   \label{fig:tahap_sl}
@@ -66,44 +67,61 @@ Tahap kedua menetapkan sumber, kata kunci, serta kriteria seleksi sebagaimana te
 
 % Opsional: tambahkan jumlah literatur yang ditemukan dan lolos pada tiap tahap jika dicatat.
 
-\begin{table}[t]
-  \centering
-  \small
-  \caption{Sumber, kata kunci, dan kriteria seleksi literatur}
-  \label{tab:kriteria_sl}
+\begingroup
+  \small\singlespacing
   \renewcommand{\arraystretch}{1.25}
-  \begin{tabularx}{\textwidth}{| l | X |}
+  \setlength{\tablecontentwidth}{\dimexpr\linewidth-4\tabcolsep-3\arrayrulewidth\relax}
+  \begin{longtable}{| L{0.23\tablecontentwidth} | L{0.77\tablecontentwidth} |}
+    \caption{Sumber, kata kunci, dan kriteria seleksi literatur}\label{tab:kriteria_sl}\\
     \hline
     \textbf{Aspek} & \textbf{Rincian} \\
     \hline
-    Basis data & IEEE Xplore, ISCA Archive, ACM Digital Library, ScienceDirect, arXiv, PLOS ONE, MDPI, Google Scholar, serta JDIH untuk regulasi \\
+    \endfirsthead
+    \caption[]{Sumber, kata kunci, dan kriteria seleksi literatur}\\
     \hline
-    Kata kunci & \textit{audio deepfake detection}, \textit{spoofing countermeasure}, ASVspoof, \textit{human detection of speech deepfakes}, \textit{voice cloning scam}, \textit{speech privacy}, \textit{human-AI interaction guidelines}, pelindungan data pribadi \\
+    \textbf{Aspek} & \textbf{Rincian} \\
     \hline
-    Rentang tahun & 2017--2026, kecuali rujukan dasar yang masih menjadi acuan \\
+    \endhead
     \hline
-    Kriteria inklusi & Artikel jurnal atau prosiding bertelaah sejawat, laporan resmi, dokumentasi teknis, atau regulasi; berbahasa Inggris atau Indonesia; menjawab sedikitnya satu PK \\
+    \endfoot
     \hline
-    Kriteria eksklusi & Teks penuh tidak dapat diakses; tidak memuat metode atau data evaluasi; berfokus pada \textit{deepfake} visual tanpa komponen audio; duplikasi publikasi \\
+    \endlastfoot
+    Basis data & IEEE Xplore, ISCA Archive, ACM Digital Library, ScienceDirect, arXiv, PLOS ONE, MDPI, Google Scholar, serta JDIH untuk regulasi \\*
     \hline
-  \end{tabularx}
-\end{table}
+    Kata kunci & \textit{audio deepfake detection}, \textit{spoofing countermeasure}, ASVspoof, \textit{human detection of speech deepfakes}, \textit{voice cloning scam}, \textit{speech privacy}, \textit{human-AI interaction guidelines}, pelindungan data pribadi \\*
+    \hline
+    Rentang tahun & 2017--2026, kecuali rujukan dasar yang masih menjadi acuan \\*
+    \hline
+    Kriteria inklusi & Artikel jurnal atau prosiding bertelaah sejawat, laporan resmi, dokumentasi teknis, atau regulasi; berbahasa Inggris atau Indonesia; menjawab sedikitnya satu PK \\*
+    \hline
+    Kriteria eksklusi & Teks penuh tidak dapat diakses; tidak memuat metode atau data evaluasi; berfokus pada \textit{deepfake} visual tanpa komponen audio; duplikasi publikasi \\*
+  \end{longtable}
+\endgroup
 
 \subsection{Hasil Studi Literatur}
 \label{hasil_sl}
 
 Literatur yang lolos penyaringan dikelompokkan ke dalam enam tema pada Tabel \ref{tab:sintesis_sl}. Tema T1 sampai T5 menjadi dasar kebutuhan pengguna pada Subbab \ref{keb_pengguna}, sedangkan tema T6 menjadi dasar alternatif solusi pada Subbab \ref{alt_solusi}.
 
-\begin{table}[t]
-  \centering
-  \small
-  \caption{Sintesis tematik hasil studi literatur}
-  \label{tab:sintesis_sl}
+\begingroup
+  \small\singlespacing
   \renewcommand{\arraystretch}{1.25}
-  \begin{tabularx}{\textwidth}{| c | p{2.6cm} | X | p{3cm} |}
+  \setlength{\tablecontentwidth}{\dimexpr\linewidth-8\tabcolsep-5\arrayrulewidth\relax}
+  \begin{longtable}{| C{0.08\tablecontentwidth} | L{0.26\tablecontentwidth} | L{0.42\tablecontentwidth} | L{0.24\tablecontentwidth} |}
+    \caption{Sintesis tematik hasil studi literatur}\label{tab:sintesis_sl}\\
     \hline
     \textbf{Tema} & \textbf{Literatur} & \textbf{Temuan Pokok} & \textbf{Implikasi} \\
     \hline
+    \endfirsthead
+    \caption[]{Sintesis tematik hasil studi literatur}\\
+    \hline
+    \textbf{Tema} & \textbf{Literatur} & \textbf{Temuan Pokok} & \textbf{Implikasi} \\
+    \hline
+    \endhead
+    \hline
+    \endfoot
+    \hline
+    \endlastfoot
     T1 & \autocite{mcafee2023impostor, mai2023warning, Iman_2026, SIP_Law_Firm_2025} & Satu dari empat responden pernah mengalami atau mengenal korban penipuan kloning suara. Pendengar hanya mengenali 73\% sampel \textit{deepfake}, dan pelatihan hanya sedikit membantu. Sarana forensik digital terbatas. & Alat deteksi otomatis yang dapat diakses mandiri dan cepat (KP-01, KP-05) \\
     \hline
     T2 & \autocite{liu2023asvspoof2021, muller2022generalize, almutairi2022review, yi2023survey} & Kompresi dan transmisi mengubah sinyal. Detektor kurang mampu menggeneralisasi lintas sumber data, dan kinerjanya turun tajam pada rekaman dunia nyata. Evaluasi pada audio berderau dan berbahasa non-Inggris masih terbatas. & Penerimaan format sehari-hari, peringatan mutu, dan pernyataan batasan (KP-02, KP-04, KP-07) \\
@@ -115,9 +133,8 @@ Literatur yang lolos penyaringan dikelompokkan ke dalam enam tema pada Tabel \re
     T5 & \autocite{nautsch2019privacy, uupdp2022} & Rekaman ucapan memuat data pribadi yang sensitif. Data biometrik tergolong data pribadi spesifik. & Rekaman tidak disimpan maupun disebarluaskan (KP-08) \\
     \hline
     T6 & \autocite{todisco2017cqcc, lavrentyeva2019stc, tak2021rawnet2, jung2022aasist, tak2022wav2vec} & Pendekatan deteksi berkisar dari fitur \textit{cepstral} dengan GMM, CNN pada fitur spektral, model \textit{end-to-end} pada \textit{waveform} mentah, hingga model \textit{self-supervised} pralatih. & Dasar empat alternatif solusi (Subbab \ref{alt_solusi}) \\
-    \hline
-  \end{tabularx}
-\end{table}
+  \end{longtable}
+\endgroup
 
 % =====================================================================
 \section{Analisis Kebutuhan Pengguna}
@@ -139,7 +156,7 @@ ADADeH ditujukan bagi dua kelompok pengguna berikut.
 
 Kebutuhan pengguna diberi kode KP-01 sampai KP-09 dan diuraikan sebagai berikut.
 
-\begin{enumerate}[{KP-}01.]
+\begin{enumerate}[label={KP-0\arabic*.},widest*=9,leftmargin=*]
   \item \textbf{Pengguna membutuhkan sarana pemeriksaan keaslian rekaman yang dapat diakses secara mandiri.}\\
   Laporan \textcite{mcafee2023impostor} terhadap lebih dari 7.000 responden di tujuh negara menunjukkan bahwa satu dari empat responden pernah mengalami atau mengenal korban penipuan kloning suara, dan sebagian besar korban mengalami kerugian finansial. Di sisi lain, \textcite{mai2023warning} menemukan bahwa pendengar hanya mampu mengenali sekitar 73\% sampel \textit{deepfake}, dan pemberian contoh sebelumnya hanya sedikit meningkatkan kemampuan tersebut. Karena pemeriksaan melalui laboratorium forensik digital terbatas \autocite{SIP_Law_Firm_2025}, pengguna membutuhkan sarana deteksi otomatis yang dapat dipakai tanpa melalui prosedur kelembagaan terlebih dahulu.
 
@@ -173,28 +190,36 @@ Kebutuhan pengguna diberi kode KP-01 sampai KP-09 dan diuraikan sebagai berikut.
 
 Agar setiap kebutuhan dapat ditelusuri asalnya, Tabel \ref{tab:keterlacakan} memetakan kebutuhan pengguna terhadap tema literatur pada Tabel \ref{tab:sintesis_sl} dan rumusan masalah pada Bab \ref{chap:pendahuluan}. Pemetaan ini sekaligus memastikan tidak ada kebutuhan yang dirumuskan tanpa dasar.
 
-\begin{table}[t]
-  \centering
-  \small
-  \caption{Keterlacakan kebutuhan pengguna terhadap literatur dan rumusan masalah}
-  \label{tab:keterlacakan}
+\begingroup
+  \small\singlespacing
   \renewcommand{\arraystretch}{1.2}
-  \begin{tabularx}{\textwidth}{| c | c | X | c |}
+  \setlength{\tablecontentwidth}{\dimexpr\linewidth-8\tabcolsep-5\arrayrulewidth\relax}
+  \begin{longtable}{| C{0.11\tablecontentwidth} | C{0.11\tablecontentwidth} | L{0.72\tablecontentwidth} | C{0.06\tablecontentwidth} |}
+    \caption{Keterlacakan kebutuhan pengguna terhadap literatur dan rumusan masalah}\label{tab:keterlacakan}\\
     \hline
     \textbf{Kode} & \textbf{Tema} & \textbf{Literatur Pendukung} & \textbf{RM} \\
     \hline
-    KP-01 & T1 & \autocite{mcafee2023impostor, mai2023warning, SIP_Law_Firm_2025} & 3 \\
-    KP-02 & T2 & \autocite{liu2023asvspoof2021} & 2 \\
-    KP-03 & T4 & \autocite{amershi2019guidelines} & 3 \\
-    KP-04 & T2, T4 & \autocite{Iman_2026, muller2022generalize, guo2017calibration} & 3 \\
-    KP-05 & T1, T4 & \autocite{mcafee2023impostor, nielsen1993response} & 2 \\
-    KP-06 & T3 & \autocite{muller2022generalize} & 2 \\
-    KP-07 & T2, T3 & \autocite{almutairi2022review, muller2021silence} & 1 \\
-    KP-08 & T5 & \autocite{nautsch2019privacy, uupdp2022} & 3 \\
-    KP-09 & T1 & \autocite{Iman_2026, SIP_Law_Firm_2025} & 3 \\
+    \endfirsthead
+    \caption[]{Keterlacakan kebutuhan pengguna terhadap literatur dan rumusan masalah}\\
     \hline
-  \end{tabularx}
-\end{table}
+    \textbf{Kode} & \textbf{Tema} & \textbf{Literatur Pendukung} & \textbf{RM} \\
+    \hline
+    \endhead
+    \hline
+    \endfoot
+    \hline
+    \endlastfoot
+    KP-01 & T1 & \autocite{mcafee2023impostor, mai2023warning, SIP_Law_Firm_2025} & 3 \\*
+    KP-02 & T2 & \autocite{liu2023asvspoof2021} & 2 \\*
+    KP-03 & T4 & \autocite{amershi2019guidelines} & 3 \\*
+    KP-04 & T2, T4 & \autocite{Iman_2026, muller2022generalize, guo2017calibration} & 3 \\*
+    KP-05 & T1, T4 & \autocite{mcafee2023impostor, nielsen1993response} & 2 \\*
+    KP-06 & T3 & \autocite{muller2022generalize} & 2 \\*
+    KP-07 & T2, T3 & \autocite{almutairi2022review, muller2021silence} & 1 \\*
+    KP-08 & T5 & \autocite{nautsch2019privacy, uupdp2022} & 3 \\*
+    KP-09 & T1 & \autocite{Iman_2026, SIP_Law_Firm_2025} & 3 \\*
+  \end{longtable}
+\endgroup
 
 Kesembilan kebutuhan tersebut menjadi dasar penilaian alternatif solusi pada subbab berikutnya. Alternatif terpilih kemudian diterjemahkan menjadi kebutuhan sistem yang bersifat teknis.
 
@@ -209,7 +234,7 @@ Seluruh alternatif pada subbab ini memakai platform yang sama, yaitu aplikasi we
 
 Berdasarkan tema T6 pada Tabel \ref{tab:sintesis_sl}, empat alternatif pendekatan deteksi dipertimbangkan.
 
-\begin{enumerate}[(A1).]
+\begin{enumerate}[label={(A\arabic*).},widest*=4,leftmargin=*]
   \item \textbf{Fitur \textit{cepstral} dengan pengklasifikasi klasik.} Rekaman diringkas menjadi fitur MFCC, LFCC, atau CQCC, kemudian diklasifikasi menggunakan GMM atau SVM. CQCC dengan GMM terbukti efektif sebagai \textit{countermeasure}, tetapi konfigurasinya sensitif terhadap jenis serangan dan skenario penggunaan \autocite{todisco2017cqcc}. Pendekatan ini sangat ringan, tetapi daya pembedanya terbatas pada ciri yang dirancang secara manual.
   \item \textbf{CNN pada \textit{mel-spectrogram}.} \textit{Mel-spectrogram} diperlakukan sebagai citra satu kanal dan diklasifikasi oleh CNN, sebagaimana dijelaskan pada Subbab \ref{sist_mulmed} dan \ref{cnn}. Sistem berbasis CNN ringan (LCNN) pada fitur spektral mencapai EER 1,86\% pada skenario \textit{logical access} ASVspoof 2019 \autocite{lavrentyeva2019stc}. Model berukuran kecil hingga menengah dan dapat dijalankan pada CPU.
   \item \textbf{Model \textit{end-to-end} pada \textit{waveform} mentah.} Model seperti RawNet2 \autocite{tak2021rawnet2} dan AASIST \autocite{jung2022aasist} menerima deretan sampel audio secara langsung sehingga fitur dipelajari sepenuhnya oleh jaringan. AASIST memodelkan artefak spektral dan temporal melalui \textit{graph attention}, dan varian ringannya hanya memiliki sekitar 85 ribu parameter. Namun, pemrosesan pada resolusi sampel penuh dan arsitektur yang lebih kompleks menambah beban pelatihan serta penyesuaian.
@@ -221,24 +246,32 @@ Berdasarkan tema T6 pada Tabel \ref{tab:sintesis_sl}, empat alternatif pendekata
 
 Kriteria penilaian beserta bobotnya tersaji pada Tabel \ref{tab:kriteria_alt}. Bobot terbesar diberikan pada kinerja deteksi karena kriteria tersebut merupakan syarat keberhasilan utama pada Bab \ref{chap:pendahuluan}. Kebutuhan sumber daya pelatihan dan waktu inferensi diberi bobot berikutnya karena keduanya merupakan batasan nyata pada Subbab \ref{hardware}. Kemudahan implementasi serta ketahanan terhadap kondisi rekaman melengkapi penilaian.
 
-\begin{table}[t]
-  \centering
-  \small
-  \caption{Kriteria penilaian alternatif solusi}
-  \label{tab:kriteria_alt}
+\begingroup
+  \small\singlespacing
   \renewcommand{\arraystretch}{1.25}
-  \begin{tabularx}{\textwidth}{| c | l | X | c |}
+  \setlength{\tablecontentwidth}{\dimexpr\linewidth-8\tabcolsep-5\arrayrulewidth\relax}
+  \begin{longtable}{| C{0.08\tablecontentwidth} | L{0.25\tablecontentwidth} | L{0.56\tablecontentwidth} | C{0.11\tablecontentwidth} |}
+    \caption{Kriteria penilaian alternatif solusi}\label{tab:kriteria_alt}\\
     \hline
     \textbf{Kode} & \textbf{Kriteria} & \textbf{Keterangan} & \textbf{Bobot} \\
     \hline
-    K1 & Kinerja deteksi & Peluang mencapai akurasi dan F1 minimal 90\% serta EER maksimal 10\% (Bab \ref{chap:pendahuluan}; KP-04) & 0,30 \\
-    K2 & Sumber daya pelatihan & Kesesuaian dengan GPU dan kuota pekanan Kaggle Notebook (Subsubbab \ref{hw_training}) & 0,20 \\
-    K3 & Waktu inferensi & Kecepatan prediksi pada laptop tanpa GPU khusus (Subsubbab \ref{hw_dev}; KP-05) & 0,20 \\
-    K4 & Kemudahan implementasi & Ketersediaan pustaka dan kemudahan dipahami, di-\textit{debug}, serta disesuaikan dalam jangka waktu TPdK & 0,15 \\
-    K5 & Ketahanan kondisi rekaman & Kemampuan menghadapi kompresi, derau, dan variasi rekaman (KP-02, KP-07) & 0,15 \\
+    \endfirsthead
+    \caption[]{Kriteria penilaian alternatif solusi}\\
     \hline
-  \end{tabularx}
-\end{table}
+    \textbf{Kode} & \textbf{Kriteria} & \textbf{Keterangan} & \textbf{Bobot} \\
+    \hline
+    \endhead
+    \hline
+    \endfoot
+    \hline
+    \endlastfoot
+    K1 & Kinerja deteksi & Peluang mencapai akurasi dan F1 minimal 90\% serta EER maksimal 10\% (Bab \ref{chap:pendahuluan}; KP-04) & 0,30 \\*
+    K2 & Sumber daya pelatihan & Kesesuaian dengan GPU dan kuota pekanan Kaggle Notebook (Subsubbab \ref{hw_training}) & 0,20 \\*
+    K3 & Waktu inferensi & Kecepatan prediksi pada laptop tanpa GPU khusus (Subsubbab \ref{hw_dev}; KP-05) & 0,20 \\*
+    K4 & Kemudahan implementasi & Ketersediaan pustaka dan kemudahan dipahami, di-\textit{debug}, serta disesuaikan dalam jangka waktu TPdK & 0,15 \\*
+    K5 & Ketahanan kondisi rekaman & Kemampuan menghadapi kompresi, derau, dan variasi rekaman (KP-02, KP-07) & 0,15 \\*
+  \end{longtable}
+\endgroup
 
 Setiap alternatif diberi skor $s_{ij}$ pada skala 1 (sangat kurang) sampai 5 (sangat baik) untuk setiap kriteria. Skor akhir alternatif $j$ dihitung sebagai jumlah skor terbobot pada Persamaan \ref{eq:skor_alt}, dengan $w_i$ bobot kriteria ke-$i$ dan $\sum_i w_i = 1$.
 
@@ -259,45 +292,61 @@ Hasil penilaian tersaji pada Tabel \ref{tab:matriks}. Dasar pemberian skor untuk
   \item \textbf{A4} memiliki kinerja dan ketahanan tertinggi \autocite{tak2022wav2vec}, tetapi ukuran \textit{front-end} yang besar membuatnya paling berat pada K2, K3, dan K4.
 \end{enumerate}
 
-\begin{table}[t]
-  \centering
-  \small
-  \caption{Matriks keputusan alternatif solusi}
-  \label{tab:matriks}
+\begingroup
+  \small\singlespacing
   \renewcommand{\arraystretch}{1.25}
-  \begin{tabular}{| l | c | c | c | c | c |}
+  \setlength{\tablecontentwidth}{\dimexpr\linewidth-12\tabcolsep-7\arrayrulewidth\relax}
+  \begin{longtable}{| L{0.50\tablecontentwidth} | C{0.10\tablecontentwidth} | C{0.10\tablecontentwidth} | C{0.10\tablecontentwidth} | C{0.10\tablecontentwidth} | C{0.10\tablecontentwidth} |}
+    \caption{Matriks keputusan alternatif solusi}\label{tab:matriks}\\
     \hline
     \textbf{Kriteria} & \textbf{Bobot} & \textbf{A1} & \textbf{A2} & \textbf{A3} & \textbf{A4} \\
     \hline
-    K1 Kinerja deteksi            & 0,30 & 2 & 4 & 4 & 5 \\
-    K2 Sumber daya pelatihan      & 0,20 & 5 & 4 & 3 & 2 \\
-    K3 Waktu inferensi            & 0,20 & 5 & 4 & 3 & 1 \\
-    K4 Kemudahan implementasi     & 0,15 & 4 & 4 & 3 & 2 \\
-    K5 Ketahanan kondisi rekaman  & 0,15 & 2 & 3 & 3 & 5 \\
+    \endfirsthead
+    \caption[]{Matriks keputusan alternatif solusi}\\
     \hline
-    \multicolumn{2}{| l |}{\textbf{Skor terbobot $S_j$}} & 3,50 & \textbf{3,85} & 3,30 & 3,15 \\
+    \textbf{Kriteria} & \textbf{Bobot} & \textbf{A1} & \textbf{A2} & \textbf{A3} & \textbf{A4} \\
     \hline
-  \end{tabular}
-\end{table}
+    \endhead
+    \hline
+    \endfoot
+    \hline
+    \endlastfoot
+    K1 Kinerja deteksi            & 0,30 & 2 & 4 & 4 & 5 \\*
+    K2 Sumber daya pelatihan      & 0,20 & 5 & 4 & 3 & 2 \\*
+    K3 Waktu inferensi            & 0,20 & 5 & 4 & 3 & 1 \\*
+    K4 Kemudahan implementasi     & 0,15 & 4 & 4 & 3 & 2 \\*
+    K5 Ketahanan kondisi rekaman  & 0,15 & 2 & 3 & 3 & 5 \\*
+    \hline
+    \multicolumn{2}{| l |}{\textbf{Skor terbobot $S_j$}} & 3,50 & \textbf{3,85} & 3,30 & 3,15 \\*
+  \end{longtable}
+\endgroup
 
 Untuk memeriksa apakah keputusan bergantung pada pilihan bobot, perhitungan diulang dengan dua skema bobot lain. Hasilnya tersaji pada Tabel \ref{tab:sensitivitas}. Pada skema kedua, bobot K1 dinaikkan menjadi 0,40 dan bobot kriteria lain diturunkan secara proporsional. Pada skema ketiga, seluruh kriteria diberi bobot sama.
 
-\begin{table}[t]
-  \centering
-  \small
-  \caption{Analisis sensitivitas terhadap skema bobot}
-  \label{tab:sensitivitas}
+\begingroup
+  \small\singlespacing
   \renewcommand{\arraystretch}{1.25}
-  \begin{tabular}{| l | c | c | c | c |}
+  \setlength{\tablecontentwidth}{\dimexpr\linewidth-10\tabcolsep-6\arrayrulewidth\relax}
+  \begin{longtable}{| L{0.56\tablecontentwidth} | C{0.11\tablecontentwidth} | C{0.11\tablecontentwidth} | C{0.11\tablecontentwidth} | C{0.11\tablecontentwidth} |}
+    \caption{Analisis sensitivitas terhadap skema bobot}\label{tab:sensitivitas}\\
     \hline
     \textbf{Skema Bobot} & \textbf{A1} & \textbf{A2} & \textbf{A3} & \textbf{A4} \\
     \hline
-    Bobot utama (Tabel \ref{tab:kriteria_alt}) & 3,50 & \textbf{3,85} & 3,30 & 3,15 \\
-    K1 dinaikkan menjadi 0,40                  & 3,29 & \textbf{3,87} & 3,40 & 3,41 \\
-    Bobot sama (0,20 per kriteria)             & 3,60 & \textbf{3,80} & 3,20 & 3,00 \\
+    \endfirsthead
+    \caption[]{Analisis sensitivitas terhadap skema bobot}\\
     \hline
-  \end{tabular}
-\end{table}
+    \textbf{Skema Bobot} & \textbf{A1} & \textbf{A2} & \textbf{A3} & \textbf{A4} \\
+    \hline
+    \endhead
+    \hline
+    \endfoot
+    \hline
+    \endlastfoot
+    Bobot utama (Tabel \ref{tab:kriteria_alt}) & 3,50 & \textbf{3,85} & 3,30 & 3,15 \\*
+    K1 dinaikkan menjadi 0,40                  & 3,29 & \textbf{3,87} & 3,40 & 3,41 \\*
+    Bobot sama (0,20 per kriteria)             & 3,60 & \textbf{3,80} & 3,20 & 3,00 \\*
+  \end{longtable}
+\endgroup
 
 \subsection{Solusi Terpilih}
 \label{solusi_terpilih}
@@ -307,6 +356,13 @@ Alternatif A2, yaitu CNN pada \textit{mel-spectrogram}, memperoleh skor tertingg
 Pilihan ini membawa satu risiko yang perlu dicatat, yaitu temuan \textcite{muller2022generalize} bahwa fitur \textit{mel-spectrogram} dapat kalah dibanding spektrogram logaritmik. Sesuai pendekatan CRISP-DM pada Bab \ref{chap:pendahuluan}, apabila evaluasi belum memenuhi target, representasi masukan dapat diganti dengan spektrogram logaritmik tanpa mengubah arsitektur sistem secara keseluruhan. Alternatif A4 tetap menjadi arah pengembangan lanjutan apabila sumber daya komputasi yang lebih besar tersedia.
 
 % =====================================================================
+Pemilihan CNN kemudian dilengkapi eksperimen empiris pembanding pada Bab IV,
+yaitu Whisper tiny.en beku dengan tiga diagnostik transkripsi dan Logistic
+Regression. Kedua pipeline memakai split berkas serta cakupan potongan yang
+sama. Eksperimen tersebut membandingkan konfigurasi yang benar-benar diuji,
+bukan memperbarui skor matriks keputusan dari hasil data uji atau mewakili
+seluruh model pra-latih pada alternatif A4.
+
 \section{Analisis Kebutuhan Sistem}
 \label{keb_sistem}
 
@@ -317,16 +373,25 @@ Kebutuhan pengguna pada Subbab \ref{keb_pengguna} dan solusi terpilih pada Subba
 
 Kebutuhan fungsional ADADeH tersaji pada Tabel \ref{tab:kf}. KF-02 sampai KF-08 dijalankan berurutan secara otomatis setelah pengguna mengunggah berkas, sehingga memenuhi kriteria keberhasilan kedua pada Bab \ref{chap:pendahuluan}, yaitu \textit{pipeline} yang berjalan tanpa intervensi manual.
 
-\begin{table}[t]
-  \centering
-  \small
-  \caption{Kebutuhan fungsional ADADeH}
-  \label{tab:kf}
+\begingroup
+  \small\singlespacing
   \renewcommand{\arraystretch}{1.25}
-  \begin{tabularx}{\textwidth}{| c | X | c |}
+  \setlength{\tablecontentwidth}{\dimexpr\linewidth-6\tabcolsep-4\arrayrulewidth\relax}
+  \begin{longtable}{| C{0.10\tablecontentwidth} | L{0.73\tablecontentwidth} | L{0.17\tablecontentwidth} |}
+    \caption{Kebutuhan fungsional ADADeH}\label{tab:kf}\\
     \hline
     \textbf{Kode} & \textbf{Kebutuhan Fungsional} & \textbf{Dasar} \\
     \hline
+    \endfirsthead
+    \caption[]{Kebutuhan fungsional ADADeH}\\
+    \hline
+    \textbf{Kode} & \textbf{Kebutuhan Fungsional} & \textbf{Dasar} \\
+    \hline
+    \endhead
+    \hline
+    \endfoot
+    \hline
+    \endlastfoot
     KF-01 & Sistem menyediakan halaman unggah rekaman melalui peramban yang menerima berkas WAV, FLAC, MP3, M4A, dan OGG. & KP-01, KP-02 \\
     KF-02 & Sistem memeriksa ukuran dan durasi berkas terhadap batas pada KNF-03, lalu mendekode isinya untuk memastikan berkas benar-benar audio. Berkas yang tidak lolos ditolak dengan pesan penyebab. & KP-02, KP-07 \\
     KF-03 & Sistem menyeragamkan rekaman menjadi satu kanal pada \textit{sampling rate} data latih, serta menangani keheningan di awal dan akhir rekaman dengan aturan yang sama dengan tahap pelatihan. & KP-02, KP-07 \\
@@ -339,9 +404,8 @@ Kebutuhan fungsional ADADeH tersaji pada Tabel \ref{tab:kf}. KF-02 sampai KF-08 
     KF-10 & Sistem menampilkan peringatan mutu apabila rekaman terlalu singkat, didominasi keheningan, terpotong (\textit{clipping}), atau berlevel sinyal sangat rendah. & KP-07 \\
     KF-11 & Sistem menyediakan ringkasan hasil yang dapat diunduh, memuat nama berkas, durasi, waktu pemeriksaan, nilai \textit{hash} SHA-256 berkas, label, skor, versi model, dan keterangan batasan. & KP-09 \\
     KF-12 & Sistem menghapus berkas unggahan dan data antara setelah pemrosesan selesai atau sesi berakhir. & KP-08 \\
-    \hline
-  \end{tabularx}
-\end{table}
+  \end{longtable}
+\endgroup
 
 Agregasi pada KF-07 dilakukan dengan merata-ratakan skor seluruh potongan, sebagaimana tersaji pada Persamaan \ref{eq:agregasi}. Skor rekaman $\bar{p}$ kemudian menggantikan $p$ pada Persamaan \ref{eq:threshold} untuk menentukan label, dan skor keyakinan $c$ dihitung dari nilai yang sama. Aturan agregasi lain, misalnya nilai maksimum atau pemungutan suara mayoritas, dapat dibandingkan pada data validasi sebelum ditetapkan.
 
@@ -354,18 +418,27 @@ Agregasi pada KF-07 dilakukan dengan merata-ratakan skor seluruh potongan, sebag
 \subsection{Kebutuhan Nonfungsional}
 \label{knf}
 
-Kebutuhan nonfungsional ADADeH tersaji pada Tabel \ref{tab:knf}. Setiap kebutuhan disertai cara verifikasinya agar dapat diuji pada Bab V.
+Kebutuhan nonfungsional ADADeH tersaji pada Tabel \ref{tab:knf}. Setiap kebutuhan disertai cara verifikasinya sebagai acuan pengujian dan pembahasan keterbatasan pada Bab IV.
 
-\begin{table}[t]
-  \centering
-  \small
-  \caption{Kebutuhan nonfungsional ADADeH}
-  \label{tab:knf}
+\begingroup
+  \small\singlespacing
   \renewcommand{\arraystretch}{1.25}
-  \begin{tabularx}{\textwidth}{| c | p{2.1cm} | X | X | c |}
+  \setlength{\tablecontentwidth}{\dimexpr\linewidth-10\tabcolsep-6\arrayrulewidth\relax}
+  \begin{longtable}{| C{0.10\tablecontentwidth} | L{0.20\tablecontentwidth} | L{0.32\tablecontentwidth} | L{0.25\tablecontentwidth} | L{0.13\tablecontentwidth} |}
+    \caption{Kebutuhan nonfungsional ADADeH}\label{tab:knf}\\
     \hline
     \textbf{Kode} & \textbf{Aspek} & \textbf{Kebutuhan} & \textbf{Cara Verifikasi} & \textbf{Dasar} \\
     \hline
+    \endfirsthead
+    \caption[]{Kebutuhan nonfungsional ADADeH}\\
+    \hline
+    \textbf{Kode} & \textbf{Aspek} & \textbf{Kebutuhan} & \textbf{Cara Verifikasi} & \textbf{Dasar} \\
+    \hline
+    \endhead
+    \hline
+    \endfoot
+    \hline
+    \endlastfoot
     KNF-01 & Kinerja deteksi & Akurasi dan F1 kelas \textit{deepfake} minimal 90\% serta EER maksimal 10\% pada data uji terpisah (Subbab \ref{pemisahan_data}). & Matriks konfusi dan kurva ROC pada data uji. & Bab I, KP-04 \\
     KNF-02 & Waktu respons & Hasil untuk rekaman hingga 60 detik tersaji paling lama 10 detik setelah unggahan selesai pada laptop Tabel \ref{tab:spek_laptop}. Rekaman yang lebih panjang disertai indikator kemajuan. & Pengukuran waktu rata-rata dari beberapa kali uji. & KP-05 \\
     KNF-03 & Batas masukan & Durasi minimum satu potongan model, durasi maksimum 10 menit, dan ukuran berkas maksimum 100 MB. & Uji berkas di bawah dan di atas setiap batas. & KP-06, KP-07 \\
@@ -374,9 +447,8 @@ Kebutuhan nonfungsional ADADeH tersaji pada Tabel \ref{tab:knf}. Setiap kebutuha
     KNF-06 & Keterpahaman & Antarmuka berbahasa Indonesia dengan istilah awam, dan hasil diperoleh dalam paling banyak tiga langkah: membuka, mengunggah, dan membaca hasil. & Evaluasi pengguna terhadap keterpahaman label dan skor. & KP-01, KP-03 \\
     KNF-07 & Kompatibilitas & Dapat diakses melalui peramban modern pada laptop maupun ponsel tanpa instalasi tambahan. & Uji pada peramban desktop dan ponsel. & KP-01, KP-02 \\
     KNF-08 & Konsistensi prapemrosesan & Parameter prapemrosesan, statistik normalisasi, dan ambang $\tau$ disimpan dalam satu berkas konfigurasi bersama bobot model. & Skor berkas yang sama pada \textit{notebook} pelatihan dan purwarupa bernilai identik. & A2 \\
-    \hline
-  \end{tabularx}
-\end{table}
+  \end{longtable}
+\endgroup
 
 KNF-08 diturunkan dari Subsubbab \ref{proc_spektrogram}, yang menegaskan bahwa parameter spektrogram pada tahap pelatihan dan prediksi harus sama agar model tidak salah membaca data. Batas pada KNF-02 dan KNF-03 bersifat awal dan dapat disesuaikan berdasarkan hasil pengujian purwarupa.
 
@@ -385,27 +457,35 @@ KNF-08 diturunkan dari Subsubbab \ref{proc_spektrogram}, yang menegaskan bahwa p
 
 Tabel \ref{tab:kp_ks} memetakan setiap kebutuhan pengguna terhadap kebutuhan sistem yang memenuhinya. Seluruh kebutuhan pengguna terpenuhi oleh sedikitnya satu kebutuhan sistem, sedangkan KF-05, KF-06, dan KNF-08 merupakan konsekuensi teknis dari pemilihan alternatif A2.
 
-\begin{table}[t]
-  \centering
-  \small
-  \caption{Keterlacakan kebutuhan pengguna terhadap kebutuhan sistem}
-  \label{tab:kp_ks}
+\begingroup
+  \small\singlespacing
   \renewcommand{\arraystretch}{1.2}
-  \begin{tabularx}{0.85\textwidth}{| c | X |}
+  \setlength{\tablecontentwidth}{\dimexpr0.85\linewidth-4\tabcolsep-3\arrayrulewidth\relax}
+  \begin{longtable}{| C{0.34\tablecontentwidth} | L{0.66\tablecontentwidth} |}
+    \caption{Keterlacakan kebutuhan pengguna terhadap kebutuhan sistem}\label{tab:kp_ks}\\
     \hline
     \textbf{Kebutuhan Pengguna} & \textbf{Kebutuhan Sistem} \\
     \hline
-    KP-01 & KF-01, KNF-06, KNF-07 \\
-    KP-02 & KF-01, KF-02, KF-03, KNF-07 \\
-    KP-03 & KF-08, KNF-06 \\
-    KP-04 & KF-09, KNF-01 \\
-    KP-05 & KNF-02 \\
-    KP-06 & KF-04, KF-07, KNF-03 \\
-    KP-07 & KF-02, KF-03, KF-10, KNF-03 \\
-    KP-08 & KF-12, KNF-04, KNF-05 \\
-    KP-09 & KF-11 \\
+    \endfirsthead
+    \caption[]{Keterlacakan kebutuhan pengguna terhadap kebutuhan sistem}\\
     \hline
-  \end{tabularx}
-\end{table}
+    \textbf{Kebutuhan Pengguna} & \textbf{Kebutuhan Sistem} \\
+    \hline
+    \endhead
+    \hline
+    \endfoot
+    \hline
+    \endlastfoot
+    KP-01 & KF-01, KNF-06, KNF-07 \\*
+    KP-02 & KF-01, KF-02, KF-03, KNF-07 \\*
+    KP-03 & KF-08, KNF-06 \\*
+    KP-04 & KF-09, KNF-01 \\*
+    KP-05 & KNF-02 \\*
+    KP-06 & KF-04, KF-07, KNF-03 \\*
+    KP-07 & KF-02, KF-03, KF-10, KNF-03 \\*
+    KP-08 & KF-12, KNF-04, KNF-05 \\*
+    KP-09 & KF-11 \\*
+  \end{longtable}
+\endgroup
 
 Dengan terumuskannya kebutuhan fungsional dan nonfungsional, ADADeH memiliki acuan yang terukur untuk tahap perancangan. Bab IV akan menerjemahkan kebutuhan tersebut menjadi arsitektur sistem, aliran pengolahan audio, dan rancangan antarmuka purwarupa.

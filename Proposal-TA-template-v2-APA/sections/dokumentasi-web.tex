@@ -1,0 +1,55 @@
+% Tangkapan layar asli dari purwarupa lokal; bukan mockup.
+\clearpage
+\subsubsection{Dokumentasi Tampilan Aplikasi Web}
+\label{subsubsec:dokumentasi-web}
+
+Tampilan pada bagian ini diambil dari purwarupa Streamlit yang dijalankan
+secara lokal menggunakan artefak CNN tersimpan, tanpa pelatihan ulang.
+Gambar~\ref{fig:web-halaman-unggah} memperlihatkan halaman awal yang memuat
+formulir unggah audio, format yang diterima, serta pemberitahuan mengenai
+indikasi awal dan batas cakupan analisis. Pengguna dapat memilih satu berkas;
+pemeriksaan dimulai secara otomatis setelah unggahan diterima.
+
+Skor pada contoh hasil berikut merupakan keluaran inferensi, bukan ukuran
+akurasi model atau peluang kebenaran yang telah dikalibrasi. Dokumentasi
+ini memperlihatkan alur antarmuka dan keluaran nyata, tetapi tidak
+menggantikan evaluasi seluruh data uji maupun pengujian keterpahaman pengguna.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{images/web-halaman-unggah.png}
+  \caption{Halaman unggah audio pada aplikasi web ADADeH}
+  \label{fig:web-halaman-unggah}
+\end{figure}
+
+\clearpage
+Contoh pada Gambar~\ref{fig:web-hasil-asli} berasal dari unggahan
+\texttt{file-1.flac}, yaitu audio referensi berlabel asli. Aplikasi
+menampilkan label ``Terindikasi asli'' dengan skor kelas fake sebesar
+$1{,}81\%$, di bawah ambang klasifikasi sekitar $0{,}51$.
+Dua potongan dianalisis dengan cakupan sampai detik ke-$3{,}75$;
+peringatan tetap ditampilkan karena bagian akhir rekaman tidak tercakup.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{images/web-hasil-asli.png}
+  \caption{Contoh hasil aplikasi dengan label Terindikasi asli}
+  \label{fig:web-hasil-asli}
+\end{figure}
+
+\clearpage
+Gambar~\ref{fig:web-hasil-deepfake} memperlihatkan hasil unggahan
+\texttt{file-933.flac}, yaitu audio referensi berlabel deepfake.
+Aplikasi menampilkan label ``Terindikasi deepfake'' dengan skor kelas fake
+sebesar $99{,}96\%$. Rekaman ini menghasilkan satu potongan sepanjang
+$2{,}5$ detik, sehingga peringatan durasi singkat dan cakupan parsial tetap
+terlihat. Tombol unduh JSON dan TXT tersedia pada kedua contoh hasil.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{images/web-hasil-deepfake.png}
+  \caption{Contoh hasil aplikasi dengan label Terindikasi deepfake}
+  \label{fig:web-hasil-deepfake}
+\end{figure}
+
+\clearpage
