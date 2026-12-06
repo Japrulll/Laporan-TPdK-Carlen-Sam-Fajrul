@@ -1,0 +1,42 @@
+\cleardoublepage
+\chapter{Kesimpulan dan Saran}
+\label{chap:kesimpulan-dan-saran}
+
+\section{Kesimpulan}
+
+Hasil pengembangan ADADeH menjawab tujuan pada Bab~\ref{chap:pendahuluan}
+sebagai berikut.
+\begin{enumerate}
+  \item Dalam uji web lokal pada 280 rekaman, CNN mencapai
+  akurasi 98,57\%, F1 kelas \textit{deepfake} 98,59\%, dan EER 1,43\%.
+  CNN memenuhi ketiga target kinerja dan mengklasifikasikan 276 rekaman
+  dengan benar, dibandingkan 195 oleh Whisper + \textit{Logistic Regression}
+  (Tabel~\ref{tab:metrik-web-bab-v}). Hasil ini mendukung pemilihan CNN sebagai
+  model utama ADADeH, terbatas pada konfigurasi dan data yang diuji.
+
+  \item ADADeH menjalankan prapemrosesan, ekstraksi fitur mel-spectrogram,
+  dan klasifikasi secara otomatis untuk seluruh 280 unggahan FLAC.
+  Setiap keputusan hanya menggunakan maksimal empat potongan awal dengan
+  cakupan hingga 6,25 detik.
+
+  \item Antarmuka menyajikan hasil sebagai label ``Terindikasi asli'' atau
+  ``Terindikasi deepfake'' beserta skor kelas \textit{deepfake}. Uji web
+  memverifikasi tampilan dan unduhan hasil, bukan pemahaman pengguna awam
+  (Tabel~\ref{tab:status-kebutuhan-web}). Hasil ini merupakan indikasi awal,
+  bukan bukti keaslian rekaman atau pengganti pemeriksaan forensik digital.
+\end{enumerate}
+
+\section{Saran}
+
+\begin{enumerate}
+  \item Uji model pada dataset eksternal dengan pembicara, sumber, dan teknik
+  sintesis yang berbeda, termasuk rekaman berbahasa Indonesia. Gunakan
+  pemisahan berdasarkan pembicara dan sumber jika metadatanya tersedia.
+
+  \item Kembangkan analisis sepanjang rekaman. Bandingkan kinerja deteksi dan
+  waktu responsnya dengan pendekatan saat ini, terutama pada rekaman panjang
+  yang hanya dimanipulasi pada bagian tertentu.
+
+  \item Uji kegunaan pada komputer dan ponsel untuk menilai apakah pengguna
+  awam dapat mengunggah rekaman serta memahami label, skor, dan batasnya.
+\end{enumerate}
