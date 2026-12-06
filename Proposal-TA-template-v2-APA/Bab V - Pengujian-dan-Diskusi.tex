@@ -1,0 +1,228 @@
+\cleardoublepage
+\chapter{Pengujian dan Diskusi}
+\label{chap:pengujian-dan-diskusi}
+
+Bab ini mengevaluasi ADADeH dari unggahan rekaman hingga hasil klasifikasi
+pada peramban. CNN pada purwarupa utama dibandingkan dengan Whisper
+\texttt{tiny.en} berbobot tetap dan \textit{Logistic Regression} pada
+purwarupa pembanding yang terpisah. Evaluasi notebook pada Bab~\ref{chap:desain-konsep-solusi}
+dipertahankan sebagai acuan, sedangkan hasil unggahan web menjadi dasar
+pembahasan bab ini.
+
+\section{Rencana Pengujian}
+\label{sec:rencana-pengujian-web}
+
+\subsection{Data Uji dan Lingkungan}
+
+Pengujian mencakup seluruh 280 berkas FLAC pada subset uji asli: 140 rekaman
+asli dan 140 rekaman \textit{deepfake} (Tabel~\ref{tab:komposisi-split}).
+Identitas serta label dicocokkan dengan \texttt{test.npz}. Rekaman diambil
+dari revisi dataset eksperimen notebook (Subbab~\ref{subsec:eksperimen-whisper}).
+Data latih dan validasi tidak termasuk dalam pengujian ini.
+
+Pengujian menggunakan Playwright untuk mengotomatiskan unggahan di Chrome ke
+dua purwarupa Streamlit lokal di Windows. CNN memakai artefak dan dekoder ADADeH.
+Pembanding memakai SoundFile, Whisper pada CPU tanpa FP16, serta statistik
+penskalaan dan koefisien \textit{Logistic Regression} dari ekspor Kaggle.
+Tidak ada pelatihan ulang atau pengujian layanan publik.
+
+\subsection{Prosedur dan Ukuran Keberhasilan}
+
+\begin{enumerate}
+  \item Unggah berkas yang sama ke kedua aplikasi dan unduh ringkasan JSON.
+  Verifikasi hash SHA-256 audio dan model serta jumlah potongan dari ringkasan.
+  Cocokkan label dan skor dengan tampilan web. Catat kegagalan pemrosesan
+  terpisah dari kesalahan klasifikasi.
+  \item Gunakan maksimal empat potongan awal berdurasi 2,5 detik dengan
+  pergeseran 1,25 detik; buang ekor yang tidak lengkap. Rata-ratakan skor
+  potongan. Berikan label \textit{deepfake} jika skor melampaui ambang
+  validasi tersimpan (CNN 0,51; pembanding 0,56), tanpa menyetelnya pada data uji.
+  \item Hitung matriks konfusi dan metrik pada tingkat berkas. Hitung EER
+  dengan interpolasi linear pada kurva ROC saat laju positif palsu sama dengan
+  laju negatif palsu (Persamaan~\ref{eq:eer}). Bandingkan hasil CNN dengan
+  target KNF-01 dan label kedua model dengan acuan masing-masing.
+\end{enumerate}
+
+\section{Hasil Pengujian}
+\label{sec:hasil-pengujian-web}
+
+\subsection{Keberhasilan Alur Web dan Kinerja Klasifikasi}
+
+Kedua aplikasi berhasil memproses 280 dari 280 unggahan dan menghasilkan 507
+potongan per model. Totalnya 560 unggahan berhasil tanpa percobaan ulang.
+Keberhasilan ini menunjukkan bahwa kedua alur menghasilkan keluaran, bukan
+bahwa semua klasifikasi benar. Tabel~\ref{tab:metrik-web-bab-v} merangkum
+kinerja klasifikasi pada 280 berkas yang berhasil diproses oleh kedua aplikasi.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Kinerja klasifikasi per berkas pada pengujian web lokal}
+  \label{tab:metrik-web-bab-v}
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    \textbf{Ukuran} & \textbf{CNN} & \textbf{Whisper + LR} \\
+    \midrule
+    Unggahan berhasil & 280/280 & 280/280 \\
+    Prediksi benar & 276/280 & 195/280 \\
+    Akurasi & 98,57\% & 69,64\% \\
+    Presisi kelas \textit{deepfake} & 97,22\% & 69,78\% \\
+    \textit{Recall} kelas \textit{deepfake} & 100,00\% & 69,29\% \\
+    F1 kelas \textit{deepfake} & 98,59\% & 69,53\% \\
+    ROC-AUC & 0,9971 & 0,7427 \\
+    EER & 1,43\% & 30,00\% \\
+    \bottomrule
+  \end{tabular}
+
+  \smallskip
+  \parbox{0.85\linewidth}{\small LR = \textit{Logistic Regression} atas tiga
+  diagnostik transkripsi Whisper. Seluruh metrik klasifikasi dihitung dari
+  skor rekaman hasil unggahan web.}
+\end{table}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Matriks konfusi per berkas pada pengujian web lokal}
+  \label{tab:matriks-web-bab-v}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    & \multicolumn{2}{c}{\textbf{CNN}} & \multicolumn{2}{c}{\textbf{Whisper + LR}} \\
+    \cmidrule(lr){2-3}\cmidrule(l){4-5}
+    \textbf{Kelas aktual} & \textbf{Asli} & \textbf{\textit{Deepfake}} & \textbf{Asli} & \textbf{\textit{Deepfake}} \\
+    \midrule
+    Asli & 136 & 4 & 98 & 42 \\
+    \textit{Deepfake} & 0 & 140 & 43 & 97 \\
+    \bottomrule
+  \end{tabular}
+
+  \smallskip
+  \parbox{0.85\linewidth}{\small Baris menyatakan kelas aktual, sedangkan
+  kolom di bawah masing-masing model menyatakan kelas prediksi.}
+\end{table}
+
+CNN salah menandai empat rekaman asli sebagai \textit{deepfake} dan mendeteksi
+seluruh 140 rekaman \textit{deepfake} pada subset ini. Pembanding salah
+menandai 42 rekaman asli sebagai \textit{deepfake} dan menganggap 43 rekaman
+\textit{deepfake} sebagai asli (Tabel~\ref{tab:matriks-web-bab-v}). Selisih
+akurasi kedua pendekatan adalah 28,93 poin persentase.
+
+\clearpage
+\subsection{Contoh Kesalahan Klasifikasi}
+
+Berkas \texttt{file-933.flac} berlabel \textit{deepfake} pada dataset dan
+berdurasi 3,612 detik. Kedua aplikasi menganalisis satu potongan awal
+sepanjang 2,5 detik. CNN memberikan skor kelas \textit{deepfake} sebesar
+99,96\%, di atas ambangnya, sehingga rekaman terdeteksi. Pembanding
+memberikan skor 54,14\%, di bawah ambang 56\%, sehingga rekaman salah
+terindikasi asli (Tabel~\ref{tab:contoh-web-933}). Kedua unggahan berhasil;
+perbedaannya terletak pada keputusan klasifikasi, bukan pada kegagalan
+membaca berkas. Skor contoh bukan ukuran akurasi atau kepastian hasil.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Perbandingan keluaran web untuk rekaman \texttt{file-933.flac}}
+  \label{tab:contoh-web-933}
+  \begin{tabular}{@{}lrrl@{}}
+    \toprule
+    \textbf{Model} & \textbf{Skor} & \textbf{Ambang} & \textbf{Keluaran web} \\
+    \midrule
+    CNN & 99,96\% & 51\% & Terindikasi \textit{deepfake} \\
+    Whisper + LR & 54,14\% & 56\% & Terindikasi asli \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Kesesuaian dengan Hasil Acuan}
+\label{subsec:kesesuaian-hasil-web}
+
+Label web untuk seluruh 280 berkas pada setiap model sama dengan label acuan
+masing-masing. Acuan CNN adalah reproduksi lokal atas fitur \texttt{test.npz}
+(Subbab~\ref{subsec:implementasi-evaluasi-app}); acuan pembanding adalah ekspor
+notebook Kaggle (Subbab~\ref{subsec:eksperimen-whisper}). Namun, kesamaan label
+tidak berarti skor identik. Selisih absolut maksimum skor kelas
+\textit{deepfake} pada skala 0--1 sekitar $3{,}28 \times 10^{-7}$ untuk CNN dan
+$0{,}0942$ untuk pembanding. ROC-AUC pembanding pada web sebesar $0{,}7427$,
+sedangkan hasil notebook sebesar $0{,}7445$. Eksekusi pembanding di web memakai
+CPU tanpa FP16, sedangkan eksekusi acuan memakai GPU dengan FP16. Pengujian ini
+tidak mengisolasi penyebab perbedaan skor.
+
+% Bukti ringkas disimpan pada data/web-test-summary.json dan
+% data/web-test-predictions.csv; hasil verifikasi per berkas tersedia di
+% adadeh-app/artifacts/full-web-test/rows/ (diabaikan oleh Git).
+
+\clearpage
+\section{Diskusi}
+\label{sec:diskusi-pengujian-web}
+
+\subsection{Interpretasi Kinerja}
+
+CNN memenuhi ketiga target KNF-01 pada subset uji ini: akurasi dan F1 kelas
+\textit{deepfake} minimal 90\%, serta EER maksimal 10\%. Jika tolok ukur yang
+sama dikenakan pada pembanding, ketiganya tidak tercapai. Selisih terbesar
+dalam jenis kesalahan terlihat pada rekaman \textit{deepfake} yang salah
+terindikasi asli: 43 kasus pada pembanding dan tidak ada pada CNN dalam
+pengujian ini. Dalam konteks pemeriksaan awal, kesalahan tersebut dapat
+membuat pengguna mengabaikan rekaman yang masih perlu diperiksa. Sebaliknya,
+rekaman asli yang ditandai sebagai \textit{deepfake} dapat memicu kecurigaan
+yang tidak beralasan. Karena itu, label model tetap merupakan indikasi awal,
+bukan bukti keaslian atau pengganti pemeriksaan forensik.
+
+Hasil tersebut mendukung penggunaan CNN sebagai model utama ADADeH pada
+lingkup yang diuji. Pembanding hanya memakai tiga diagnostik transkripsi,
+bukan representasi encoder atau hasil \textit{fine-tuning} Whisper. Karena
+kedua pendekatan berbeda dalam representasi masukan dan classifier, hasil
+ini membandingkan kedua alur yang diimplementasikan, bukan mengisolasi
+pengaruh arsitektur atau menyimpulkan kinerja semua pendekatan berbasis Whisper.
+
+Pengujian pada subset uji yang sama bukan validasi eksternal. Pemisahan berkas
+tidak membuktikan pemisahan pembicara atau sumber rekaman. Kinerja pada
+pembicara, teknik sintesis, sumber audio, dan bahasa di luar pengujian belum
+diketahui. Selain itu, meskipun seluruh 280 berkas diterima, setiap keputusan
+hanya didasarkan pada maksimal empat potongan awal dengan cakupan hingga
+6,25 detik, bukan seluruh durasi rekaman panjang.
+
+\clearpage
+\subsection{Keterlacakan Kebutuhan}
+
+Tabel~\ref{tab:status-kebutuhan-web} merangkum hubungan bukti uji web dengan
+sebagian kebutuhan pada Bab III (Tabel~\ref{tab:kf} dan~\ref{tab:knf}). Status
+``belum diuji'' pada tabel merujuk pada rangkaian pengujian web dalam bab ini,
+bukan pada seluruh pengujian perangkat lunak di Bab IV.
+
+\nopagebreak[4]
+\begin{center}
+\begin{minipage}{\linewidth}
+  \small\singlespacing
+  \captionof{table}{Keterlacakan kebutuhan berdasarkan bukti pengujian web}
+  \label{tab:status-kebutuhan-web}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\linewidth}{@{}L{3.00cm}L{2.55cm}>{\RaggedRight\arraybackslash}X@{}}
+    \toprule
+    \textbf{Aspek} & \textbf{Status} & \textbf{Bukti atau batas verifikasi} \\
+    \midrule
+    Kinerja deteksi (\mbox{KNF-01}) & Terbukti pada lingkup uji & CNN memenuhi target
+    akurasi, F1, dan EER pada 280 berkas uji. \\
+    Alur hasil CNN (\mbox{KF-07}, \mbox{KF-08}, \mbox{KF-11}) & Terbukti pada lingkup uji & Skor dan
+    label tampil serta hasil JSON dapat diunduh untuk seluruh unggahan FLAC. \\
+    Format dan batas masukan (\mbox{KF-01}, \mbox{KF-02}, \mbox{KNF-03}) & Bukti terbatas & Semua
+    FLAC uji diterima; pengujian tidak mencakup format lain atau skenario
+    penolakan berkas di luar batas masukan. \\
+    Waktu respons (\mbox{KNF-02}) & Bukti terbatas & Waktu pemrosesan CNN tercatat
+    paling lama 6,74 detik pada sampel berdurasi hingga 10,33 detik. Ini bukan
+    pengukuran dari unggahan selesai hingga hasil tampil untuk rekaman sampai
+    60 detik. \\
+    Konsistensi (\mbox{KNF-08}) & Bukti terbatas & Label CNN cocok pada seluruh berkas
+    uji, tetapi skor tidak selalu identik dengan acuan lokal. \\
+    Keterpahaman dan lintas perangkat (\mbox{KNF-06}, \mbox{KNF-07}) & Bukti terbatas & Hasil
+    terlihat di Chrome desktop; belum ada penilaian pengguna atau uji ponsel
+    dalam rangkaian ini. \\
+    Transmisi publik dan privasi (\mbox{KNF-04}, \mbox{KNF-05}, \mbox{KF-12}) & Belum diuji & Uji
+    berlangsung lokal dan tidak memeriksa TLS publik, retensi, atau pembersihan
+    data unggahan. \\
+    \bottomrule
+  \end{tabularx}
+\end{minipage}
+\end{center}
+
+Dengan demikian, hasil uji mendukung penggunaan purwarupa CNN untuk
+pemeriksaan awal pada lingkup yang diuji, tetapi belum memverifikasi seluruh
+kebutuhan untuk penerapan publik.

@@ -32,6 +32,8 @@ Eksperimen tambahan membandingkan CNN dengan Whisper tiny.en beku yang
 diagnostik transkripsinya digunakan oleh Logistic Regression. Hasil kedua
 pipeline diukur pada split berkas yang sama, tanpa melatih ulang CNN dan tanpa
 fine-tuning Whisper; metode dan hasilnya dibahas pada bagian eksperimen pembanding.
+Hasil pengujian ulang melalui unggahan web untuk kedua model disajikan
+secara terpisah pada Bab~\ref{chap:pengujian-dan-diskusi}.
 
 \section{Desain Sistem}
 \label{sec:desain-sistem}
@@ -1376,11 +1378,10 @@ dengan sejumlah pembatasan yang menjadi acuan pengembangan lanjutan:
   belum terselesaikan, sehingga aplikasi belum direkomendasikan untuk diakses
   publik atau menerima unggahan dari sumber yang tidak dipercaya tanpa
   pengawasan tambahan.
-  \item Pengujian otomatis pada peramban (Tabel \ref{tab:kategori-pengujian},
-  kategori UI) belum selesai secara menyeluruh, dan satu kali jalur pengujian
-  penuh beserta pemeriksaan keamanan belum berhasil diselesaikan tanpa
-  \textit{timeout}, sehingga belum dapat diklaim sebagai hasil pengujian yang
-  bersih secara penuh.
+  \item Pengujian otomatis melalui peramban untuk unggahan data uji FLAC
+  dilaporkan pada Bab~\ref{chap:pengujian-dan-diskusi}. Pengujian tersebut
+  tidak menggantikan rangkaian pengujian perangkat lunak yang lengkap maupun
+  pemeriksaan keamanan untuk rilis produksi.
 \end{itemize}
 
 Pembatasan tersebut menjadi dasar pengembangan lanjutan. Keberhasilan metrik

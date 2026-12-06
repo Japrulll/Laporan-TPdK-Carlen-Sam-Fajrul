@@ -58,15 +58,16 @@ Pengembangan ADADeH menggunakan model \textit{waterfall} dari analisis kebutuhan
 \item \textbf{Analisis kebutuhan.} Masalah \textit{deepfake audio} dan kebutuhan pengguna ditelaah melalui latar belakang serta literatur. Kebutuhan fungsional dan nonfungsional dirumuskan, lalu sedikitnya tiga alternatif solusi dibandingkan dengan matriks keputusan.
 \item \textbf{Perancangan.} Arsitektur purwarupa dan aliran data dirancang dari masukan audio, prapemrosesan, ekstraksi fitur, dan klasifikasi hingga keluaran label serta tingkat keyakinan dalam teks. Perancangan juga mencakup pemisahan data latih dan uji serta antarmuka bagi pengguna awam.
 \item \textbf{Implementasi.} Rekaman berbahasa Inggris dari Hugging Face Hub disiapkan dan diproses di Kaggle Notebook. Model CNN dikembangkan menggunakan mel-spectrogram. Sebagai pembanding, Whisper tiny.en dibekukan dan tiga diagnostik transkripsinya digunakan oleh Logistic Regression; yang dilatih pada eksperimen pembanding hanya classifier tambahan, bukan Whisper atau CNN lama.
-\item \textbf{Integrasi dan pengujian.} Komponen digabungkan menjadi alur dari rekaman hingga hasil klasifikasi. Matriks konfusi, akurasi, F1 kelas fake, dan ROC-AUC CNN serta pembanding diukur pada potongan dan berkas uji yang sama. Ambang dipilih dari validasi sebelum evaluasi data uji. Akurasi dan F1 minimal 90\% serta EER maksimal 10\% tetap merupakan target model utama; EER Whisper tidak dihitung pada eksperimen pembanding. Evaluasi keterpahaman pengguna merupakan lingkup pengujian tersendiri dan tidak dibuktikan hanya oleh metrik model.
+\item \textbf{Integrasi dan pengujian.} Komponen digabungkan menjadi alur dari rekaman hingga hasil klasifikasi. Evaluasi notebook membandingkan kedua model pada tingkat potongan dan berkas, sedangkan pengujian web lokal mengulang inferensi pada seluruh berkas uji yang sama dan menghitung EER kedua pendekatan pada tingkat berkas. Ambang dipilih dari data validasi sebelum evaluasi data uji. Akurasi dan F1 minimal 90\% serta EER maksimal 10\% merupakan target model utama. Evaluasi keterpahaman pengguna merupakan lingkup pengujian tersendiri dan tidak dibuktikan hanya oleh metrik model.
 \end{enumerate}
 
 % --- Sistematika Penulisan ---
 \section{Sistematika Penulisan}
-Laporan tugas proyek ADADeH pada versi ini disusun dalam empat bab sebagai berikut.
+Laporan tugas proyek ADADeH pada versi ini disusun dalam lima bab sebagai berikut.
 \begin{enumerate}
 \item \textbf{Bab I Pendahuluan.} Bab ini memuat latar belakang, rumusan masalah, tujuan, lingkup dan batasan, metodologi pengembangan, serta sistematika penulisan.
 \item \textbf{Bab II Dasar Teori.} Bab ini membahas konsep sistem multimedia, karakteristik audio dan \textit{deepfake audio}, dasar pemrosesan dan deteksi audio, serta kajian solusi atau penelitian terkait.
 \item \textbf{Bab III Analisis Kebutuhan.} Bab ini menjelaskan kebutuhan pengguna dan sistem, sedikitnya tiga alternatif solusi, serta dasar pemilihan solusi yang dikembangkan.
-\item \textbf{Bab IV Desain dan Implementasi.} Bab ini menguraikan arsitektur, aliran pengolahan audio, implementasi purwarupa, evaluasi CNN, eksperimen pembanding Whisper, serta pembahasan hasil dan keterbatasannya. Lampiran melengkapi uraian dengan lingkungan dan cuplikan kode eksperimen pembanding.
+\item \textbf{Bab IV Desain dan Implementasi.} Bab ini menguraikan arsitektur, aliran pengolahan audio, implementasi purwarupa, evaluasi acuan CNN, dan eksperimen notebook pembanding Whisper. Lampiran melengkapi uraian dengan lingkungan dan cuplikan kode eksperimen pembanding.
+\item \textbf{Bab V Pengujian dan Diskusi.} Bab ini menyajikan prosedur dan hasil pengujian web lokal kedua model, kesesuaian prediksi dengan hasil acuan, serta pembahasan ketercapaian dan batas pengujian.
 \end{enumerate}
